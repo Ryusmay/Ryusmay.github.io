@@ -7,7 +7,7 @@ if(location.protocol==='file:'){var o={};for(var i=0;i<localStorage.length;i++){
 var m=A.migration();if(m){var d=JSON.parse(m);for(var k in d)if(localStorage.getItem(k)===null)localStorage.setItem(k,d[k])}A.migrationDone()}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2c5b3d">
-<meta name="agm-web" content="5">
+<meta name="agm-web" content="6">
 <meta name="description" content="Magazyn pasz i ściółki: kiszonki, siano, słoma i historia zapasów.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -41,7 +41,7 @@ a{color:inherit}
 .hin{max-width:1120px;margin:0 auto}
 .brand{display:flex;gap:14px;align-items:center}
 .logo{width:52px;height:52px;flex:none}
-.bt{flex:1}
+.bt{flex:1;min-width:0}.home .hs{display:none}@media(max-width:400px){.home .hl{display:none}.home .hs{display:inline}}.bt h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 h1{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
 .hero p{margin:3px 0 0;color:#cfe2d6;font-size:14px;line-height:1.35}
 .home{flex:none;background:var(--yel);color:#1a1a1a;font-weight:800;text-decoration:none;border-radius:16px;padding:10px 14px;line-height:1.2;text-align:center;font-size:15px;box-shadow:0 3px 0 #b48d14}
@@ -313,7 +313,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
 .cact .sure{background:#c93a33!important;border-color:#c93a33!important;color:#fff!important}
 .cact .a-g.sure{background:#b7791f!important;border-color:#b7791f!important}
 @media(max-width:560px){.hero.sv p{display:none}}
-@media(max-width:420px){.home{font-size:14px;padding:8px 10px}.tile svg.ill{width:124px;height:78px}}
+@media(max-width:420px){.hero.sv .brand{gap:10px}.hero.sv .logo{width:42px;height:42px}.hero.sv h1{font-size:21px}.home{font-size:14px;padding:8px 10px}.tile svg.ill{width:124px;height:78px}}
 @media(prefers-reduced-motion:reduce){.bar i,#toast,.tile{transition:none}}
 </style>
 </head>
@@ -324,7 +324,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
   <div class="brand">
     <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#f2c230"/><path d="M14 41V25.5L28 15l14 10.5V41" fill="none" stroke="#173d2a" stroke-width="4" stroke-linejoin="round"/><path d="M22.5 41v-9h11v9M22.5 36h11" fill="none" stroke="#173d2a" stroke-width="3.6" stroke-linejoin="round"/><path d="M10 41.5h36" stroke="#173d2a" stroke-width="4" stroke-linecap="round"/></svg>
     <div class="bt"><h1>AgroMagazyn</h1><p>Kiszonki • Siano • Słoma • Historia zapasów</p></div>
-    <a href="#start" class="home" id="homeBtn" hidden>← Strona główna</a>
+    <a href="#start" class="home" id="homeBtn" hidden aria-label="Strona główna">← <span class="hl">Strona główna</span><span class="hs">Pulpit</span></a>
   </div>
   <nav class="vnav" id="vnav" hidden><a href="#start" data-v="start">🏠 Pulpit</a><a href="#dodaj" data-v="dodaj">➕ Dodaj towary</a><a href="#kiszonki" data-v="kiszonki"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20.5 8 7h16l6 13.5z" fill="#2b2b2b" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 20.5 8 7l1.6 13.5z" fill="#8bb04a"/><path d="M5.2 13.4 8.4 13.6" stroke="#5f7f2a" stroke-width="1"/><circle cx="14" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="21" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="17.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="24.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><path d="M1 21.5h30" stroke="#6b4b2a" stroke-width="1.6" stroke-linecap="round"/></svg>Magazyn kiszonki</a><a href="#siano" data-v="siano"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#5f7424" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#5f7424" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn siana</a><a href="#sloma" data-v="sloma"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#a8811c" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#a8811c" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn słomy</a><a href="#historia" data-v="historia">📜 Historia</a><a href="#opcje" data-v="opcje">⚙️ Opcje</a></nav>
 </div></header>
@@ -453,6 +453,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
       <p class="hint">CSV otworzysz w Excelu. Kopię zapasową (.json) wczytasz na nowym telefonie albo po wyczyszczeniu danych.</p>
       <div id="oldDemo" hidden><p class="hint">W magazynie są przykładowe wpisy wczytane w starszej wersji (<span id="oldDemoN"></span>).</p><div class="hb"><button type="button" class="ghost" id="oldDemoBtn">Usuń przykładowe wpisy</button></div></div>
       <div id="updBox" hidden style="margin-top:16px"><h2 class="ft">📲 Aplikacja</h2><p class="hint" id="updTxt"></p><div class="hb"><button type="button" class="ghost" id="updBtn">🔄 Sprawdź aktualizacje</button></div></div>
+      <p class="hint" style="margin-top:16px"><a href="https://ryusmay.github.io/agromagazyn/prywatnosc.html" target="_blank" rel="noopener">Polityka prywatności</a> – w skrócie: Twoje wpisy zostają w tym urządzeniu.</p>
       <div class="hb" style="margin-top:16px"><button type="button" class="b-r" id="clearBtn">🗑️ Wyczyść wszystko</button></div>
     </section>
   </section>

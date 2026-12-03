@@ -24,6 +24,11 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+import android.widget.FrameLayout;
+import android.view.View;
+import android.view.WindowInsets;
+import android.window.OnBackInvokedCallback;
+import android.window.OnBackInvokedDispatcher;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
@@ -34,9 +39,9 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     // Wersja strony wbudowanej w APK i wersja samego APK (podbijać przy każdym wydaniu)
-    static final int WEB_BUNDLED = 5;
-    static final int APK_VERSION = 4;
-    static final String APK_NAME = "1.3";
+    static final int WEB_BUNDLED = 6;
+    static final int APK_VERSION = Flavor.CODE;
+    static final String APK_NAME = Flavor.NAME;
     // Stary adres (dane z wersji 1.0–1.2) i nowy: wirtualny adres https obsługiwany w całości przez aplikację
     static final String FILE_HOME = "file:///android_asset/www/index.html";
     static final String HOST = "appassets.androidplatform.net";
@@ -88,7 +93,7 @@ public class MainActivity extends Activity {
                         } else status = "błąd zapisu pliku";
                     } else status = "pobrany plik niepełny (" + html.length() + " zn.)";
                 } else if (web > webVersion()) status = "strona " + web + " wymaga nowszej aplikacji";
-                if (apk > APK_VERSION) {
+                if (!Flavor.PLAY && apk > APK_VERSION) {
                     String url = j.optString("apkUrl", BASE + "AgroMagazyn.apk");
                     prefs().edit().putString("apkUrl", url).apply();
                     status = "jest nowa aplikacja do pobrania";
@@ -159,7 +164,32 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         web = new WebView(this);
-        setContentView(web);
+        // Rysowanie od krawędzi do krawędzi (wymagane od Androida 15); paski systemowe dostają zielone tło, strona margines
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF264F36);
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        getWindow().setStatusBarColor(0x00000000);
+        getWindow().setNavigationBarColor(0x00000000);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        else root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets in) {
+                if (Build.VERSION.SDK_INT >= 30) {
+                    android.graphics.Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                    v.setPadding(i.left, i.top, i.right, i.bottom);
+                    return WindowInsets.CONSUMED;
+                }
+                v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom());
+                return in.consumeSystemWindowInsets();
+            }
+        });
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, new OnBackInvokedCallback() {
+                @Override public void onBackInvoked() { if (web.canGoBack()) web.goBack(); else finish(); }
+            });
+        }
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
