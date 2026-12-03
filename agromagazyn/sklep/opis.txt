@@ -1,0 +1,28 @@
+AgroMagazyn to prosta ewidencja pasz i ściółki dla gospodarstwa. Kiszonka w pryzmach i balotach, siano i słoma w belach i kostkach – wszystko w jednym miejscu, w telefonie, także bez zasięgu.
+
+KISZONKA
+• Pryzmy i baloty z typem materiału: trawa, kukurydza, wysłodki, młóto, ziarno kukurydzy, lucerna, koniczyna, mieszanka gorzowska i inne
+• Plan otwarcia według czasu kiszenia i zakiszacza, licznik faktycznych dni kiszenia
+• Ostrzeżenie, gdy pryzma ma być otwarta za wcześnie
+• Sucha masa z prostym testem w mikrofalówce i podpowiedzią, czy materiał nie jest za mokry albo za suchy
+• Zapas i posuw pryzmy: ile ton zostało i na ile dni starczy
+• Obchody balotów i dziennik: dziury w folii, pleśń, pomiary temperatury
+
+SIANO I SŁOMA
+• Partie bel, małych i dużych kostek, z typem słomy i pokosem (I–IV)
+• Dzienne pobranie odejmowane automatycznie
+• Szybka korekta stanu przyciskami −5, −1, +1, +5 sztuk, z cofnięciem
+• Ile sztuk zostało i na ile dni wystarczy
+
+PLANOWANIE
+• Panel „Do uwagi”: pryzma gotowa do otwarcia, obchód balotów, kończący się zapas
+• Bilans do nowych zbiorów z rezerwą
+• Przypomnienia do kalendarza Google lub Outlook
+
+HISTORIA I DANE
+• Archiwum zakończonych pryzm i partii: ile było, ile się kisiło, kiedy skończone
+• Eksport do CSV (Excel) i kopia zapasowa do pliku
+• Tryb pokazowy z przykładowymi danymi – wypróbuj aplikację bez wpisywania własnych
+
+PRYWATNOŚĆ
+Twoje wpisy zostają w telefonie. Bez konta, bez reklam, bez śledzenia.
