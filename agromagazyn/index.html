@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2c5b3d">
-<meta name="agm-web" content="3">
+<meta name="agm-web" content="4">
 <meta name="description" content="Magazyn pasz i ściółki: kiszonki, siano, słoma i historia zapasów.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -47,6 +47,26 @@ h1{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.05;letter-spacing:-.02e
 .vnav a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .vnav a.on{background:var(--yel);color:#1a1a1a}
 .vnav .ni{width:30px;height:22px;flex:none;margin-right:7px}
+.flt .ni{width:26px;height:19px;vertical-align:-4px;margin-right:6px}
+.tiles h3{letter-spacing:.01em;font-size:clamp(22px,4.6vw,28px)}
+.t-opt svg.ill{width:96px;height:96px;background:light-dark(#eef2f7,#1c2733);border:2px solid light-dark(#d3dbe6,#2c3a4a);border-radius:22px;padding:8px}
+.t-opt h3{margin-top:14px}
+.h-opt{background:linear-gradient(160deg,#3b4a5a,#1f2933)}
+.demobar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;justify-content:space-between;background:light-dark(#fff4cc,#3a3110);border:2px solid light-dark(#f0d675,#6b5a1c);border-radius:18px;padding:12px 16px;margin:0 auto 16px;font-weight:700}
+.demobar.narrow{margin-bottom:18px}
+.demobar button{min-height:44px;border-radius:12px;border:0;background:#111827;color:#fff;font-weight:800;padding:0 16px;cursor:pointer}
+.opt-row{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line)}
+.opt-row:first-child{border-top:0;padding-top:0}.opt-row:last-child{padding-bottom:0}
+.opt-row h3{margin:0 0 4px;font-size:18px;color:var(--head)}
+.opt-row p{margin:0;color:var(--mut);font-size:15px}
+.sw{appearance:none;-webkit-appearance:none;flex:none;width:58px;height:34px;border-radius:999px;background:light-dark(#cfd6dd,#3a4450);position:relative;cursor:pointer;margin:2px 0 0;transition:background .15s}
+.sw::after{content:'';position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.sw:checked{background:var(--brand)}.sw:checked::after{left:28px}
+.sw:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.optd .hb{margin-top:4px}.optd .hb .ghost{border-color:var(--line);background:var(--card);color:var(--ink)}.optd .file{min-height:48px;border-radius:14px;font-size:16px;padding:0 18px}
+.promo{max-width:760px;margin:12px auto 0;padding:0 max(16px,4vw)}
+.promo a{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-decoration:none;font-size:14px}
+.promo small{flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .wrap{max-width:1120px;margin:0 auto;padding:20px max(16px,4vw) 8px}
 .view{display:grid;gap:16px}
 .narrow{max-width:760px;margin:0 auto;width:100%}
@@ -303,25 +323,26 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
     <div class="bt"><h1>AgroMagazyn</h1><p>Kiszonki • Siano • Słoma • Historia zapasów</p></div>
     <a href="#start" class="home" id="homeBtn" hidden>← Strona główna</a>
   </div>
-  <nav class="vnav" id="vnav" hidden><a href="#start" data-v="start">🏠 Pulpit</a><a href="#dodaj" data-v="dodaj">➕ Dodaj towary</a><a href="#kiszonki" data-v="kiszonki"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20.5 8 7h16l6 13.5z" fill="#2b2b2b" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 20.5 8 7l1.6 13.5z" fill="#8bb04a"/><path d="M5.2 13.4 8.4 13.6" stroke="#5f7f2a" stroke-width="1"/><circle cx="14" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="21" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="17.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="24.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><path d="M1 21.5h30" stroke="#6b4b2a" stroke-width="1.6" stroke-linecap="round"/></svg>Magazyn kiszonki</a><a href="#siano" data-v="siano"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#5f7424" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#5f7424" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn siana</a><a href="#sloma" data-v="sloma"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#a8811c" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#a8811c" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn słomy</a><a href="#historia" data-v="historia">📜 Historia</a></nav>
+  <nav class="vnav" id="vnav" hidden><a href="#start" data-v="start">🏠 Pulpit</a><a href="#dodaj" data-v="dodaj">➕ Dodaj towary</a><a href="#kiszonki" data-v="kiszonki"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20.5 8 7h16l6 13.5z" fill="#2b2b2b" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 20.5 8 7l1.6 13.5z" fill="#8bb04a"/><path d="M5.2 13.4 8.4 13.6" stroke="#5f7f2a" stroke-width="1"/><circle cx="14" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="21" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="17.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="24.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><path d="M1 21.5h30" stroke="#6b4b2a" stroke-width="1.6" stroke-linecap="round"/></svg>Magazyn kiszonki</a><a href="#siano" data-v="siano"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#5f7424" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#5f7424" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn siana</a><a href="#sloma" data-v="sloma"><svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#a8811c" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#a8811c" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>Magazyn słomy</a><a href="#historia" data-v="historia">📜 Historia</a><a href="#opcje" data-v="opcje">⚙️ Opcje</a></nav>
 </div></header>
 <main class="wrap">
+  <div class="demobar narrow" id="demoBar" hidden><span>🧪 Tryb pokazowy: przykładowe dane. Twoje wpisy są bezpieczne, zmiany tutaj się nie zapisują.</span><button type="button" id="demoOff">Wyłącz</button></div>
   <section class="view narrow" id="v-start">
     <div class="panel center">
       <span class="eye">Centrum gospodarstwa</span>
       <h2>Twój magazyn pasz i ściółki</h2>
-      <p>Wybierz jedną z 5 sekcji poniżej, aby dodać nowe zapasy, sprawdzić stan kiszonki, siana i słomy lub przejrzeć historię.</p>
-      <div class="hb"><button type="button" class="b-g" id="csvBtn">📊 Eksport CSV</button><button type="button" class="b-y" id="demoBtn">🌾 Wczytaj demo</button><button type="button" class="b-r" id="clearBtn">🗑️ Wyczyść wszystko</button></div>
+      <p>Dodaj nowe zapasy, sprawdź stan kiszonki, siana i słomy albo przejrzyj historię.</p>
     </div>
     <section class="alrt" id="legacy" hidden><h2>📥 Wpisy z tego urządzenia</h2><p class="small" id="legTxt" style="margin:0 0 8px;color:inherit"></p><div class="lrow"><button type="button" class="go" id="legGo">Przenieś do mojej ewidencji</button><button type="button" class="ghost" id="legSkip" style="min-height:46px">Pomiń</button></div></section>
-    <section class="alrt" id="localNote" hidden><h2>📱 Dane są w tym telefonie</h2><p class="small" style="color:inherit">AgroMagazyn zapisuje wszystko w pamięci telefonu i działa bez internetu. Przy zmianie telefonu albo czyszczeniu danych przeglądarki wpisy przepadną, więc co jakiś czas pobierz kopię zapasową (na dole strony) i wczytaj ją na nowym telefonie.</p><button type="button" class="addm" id="hideNote">Rozumiem, ukryj</button></section>
+    <section class="alrt" id="localNote" hidden><h2>📱 Dane są w tym telefonie</h2><p class="small" style="color:inherit">AgroMagazyn zapisuje wszystko w pamięci telefonu i działa bez internetu. Przy zmianie telefonu albo czyszczeniu danych przeglądarki wpisy przepadną, więc co jakiś czas pobierz kopię zapasową (w zakładce Opcje) i wczytaj ją na nowym telefonie.</p><button type="button" class="addm" id="hideNote">Rozumiem, ukryj</button></section>
     <section class="alrt" id="aStartP" hidden><h2>⚠️ Do uwagi</h2><div id="aStart"></div></section>
     <div class="tiles">
-      <a class="tile t-add" href="#dodaj"><div class="plus"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 6v28M6 20h28" stroke="#1d2430" stroke-width="6" stroke-linecap="round"/></svg></div><span class="tb">Nowy wpis</span><h3>1. Dodaj towary</h3><p>Dodaj pryzmę, baloty kiszonki oraz bele i kostki siana lub słomy z dziennym pobraniem.</p></a>
-      <a class="tile" href="#kiszonki"><span class="ill" data-ill="pryzma"></span><span class="tb pb-g" id="tKisB"></span><h3>2. Magazyn kiszonki</h3><p id="tKisP"></p></a>
-      <a class="tile" href="#siano"><span class="ill" data-ill="siano|Bele"></span><span class="tb pb-l" id="tSiaB"></span><h3>3. Magazyn siano</h3><p id="tSiaP"></p></a>
-      <a class="tile" href="#sloma"><span class="ill" data-ill="sloma|Duże kostki"></span><span class="tb pb-y" id="tSloB"></span><h3>4. Magazyn słoma</h3><p id="tSloP"></p></a>
-      <a class="tile t-his" href="#historia"><div class="hrow"><span class="chip2">Archiwum gospodarstwa</span><span class="tb pb-y" id="tHisB"></span></div><h3>5. Historia</h3><p>Wszystkie pryzmy oraz partie bel i kostek, które już się zakończyły, z podglądem ile było sztuk, ile dni się kisiło, kiedy przykryte lub zrobione oraz kiedy zakończone.</p><span class="ill" data-ill="scroll"></span></a>
+      <a class="tile t-add" href="#dodaj"><div class="plus"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 6v28M6 20h28" stroke="#1d2430" stroke-width="6" stroke-linecap="round"/></svg></div><span class="tb">Nowy wpis</span><h3>DODAJ TOWARY</h3><p>Dodaj pryzmę, baloty kiszonki oraz bele i kostki siana lub słomy z dziennym pobraniem.</p></a>
+      <a class="tile" href="#kiszonki"><span class="ill" data-ill="pryzma"></span><span class="tb pb-g" id="tKisB"></span><h3>MAGAZYN KISZONKA</h3><p id="tKisP"></p></a>
+      <a class="tile" href="#siano"><span class="ill" data-ill="siano|Bele"></span><span class="tb pb-l" id="tSiaB"></span><h3>MAGAZYN SIANO</h3><p id="tSiaP"></p></a>
+      <a class="tile" href="#sloma"><span class="ill" data-ill="sloma|Duże kostki"></span><span class="tb pb-y" id="tSloB"></span><h3>MAGAZYN SŁOMA</h3><p id="tSloP"></p></a>
+      <a class="tile t-his" href="#historia"><div class="hrow"><span class="chip2">Archiwum gospodarstwa</span><span class="tb pb-y" id="tHisB"></span></div><h3>HISTORIA</h3><p>Wszystkie pryzmy oraz partie bel i kostek, które już się zakończyły, z podglądem ile było sztuk, ile dni się kisiło, kiedy przykryte lub zrobione oraz kiedy zakończone.</p><span class="ill" data-ill="scroll"></span></a>
+      <a class="tile t-opt" href="#opcje"><svg class="ill" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="31" fill="none" stroke="#6b7a89" stroke-width="15" stroke-dasharray="12.17 12.17"/><circle cx="50" cy="50" r="27" fill="#8696a5"/><circle cx="50" cy="50" r="10" fill="light-dark(#eef2f7,#1c2733)" style="fill:light-dark(#eef2f7,#1c2733)"/></svg><h3>OPCJE</h3><p>Powiadomienia „Do uwagi”, tryb pokazowy z przykładowymi danymi, eksport CSV i kopia zapasowa.</p></a>
     </div>
   </section>
 
@@ -336,7 +357,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
         <form id="f" novalidate>
           <h2 class="ft"><span class="mark"></span><span id="fSub">Krok 2: uzupełnij dane</span></h2>
           <div class="fld"><label class="lab" for="fDate"><span><span id="dateLab">Data przykrycia</span> <span class="req">*</span></span></label><input class="in" type="date" id="fDate"></div>
-          <div class="fld" id="rowHname" hidden><label class="lab" for="fHname"><span>Nazwa partii <span class="opt">(opcjonalne)</span></span></label><input class="in" id="fHname" autocomplete="off" placeholder="np. Siano łąkowe (I pokos)"></div>
+          <div class="fld" id="rowHname" hidden><label class="lab" for="fHname"><span><span id="hnLab">Nazwa partii</span> <span class="opt">(opcjonalne)</span></span></label><input class="in" id="fHname" autocomplete="off" placeholder="np. Siano łąkowe"><div class="chips" id="hChips" hidden></div></div>
           <div class="fld" id="rowPokos" hidden><div class="lab"><span>Który pokos <span class="opt">(opcjonalne)</span></span></div><div class="chips pokc" id="pokChips"></div><input type="hidden" id="fPokos"></div>
           <div class="fld r2" id="countRow" hidden>
             <div><label class="lab" for="fCount"><span>Liczba sztuk <span class="req">*</span></span></label><input class="in" type="number" inputmode="numeric" min="1" id="fCount" placeholder="np. 84"></div>
@@ -346,7 +367,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
           <div class="fld"><div class="lab"><label for="fOpen"><span id="openLab">Kiedy została otwarta</span> <span class="opt">(opcjonalne)</span></label></div><div class="orow"><input class="in" type="date" id="fOpen"><button type="button" id="clearOpen">Wyczyść</button></div><p class="hint" id="openHint"></p></div>
           <div class="fld" id="rowStan" hidden><label class="lab" for="fStan">Faktyczny stan dziś (szt.) <span class="opt">(opcjonalne)</span></label><input class="in" type="number" inputmode="numeric" min="0" id="fStan"><p class="hint">Policz w magazynie i wpisz. Apka poprawi wyliczenie od dziś.</p></div>
           <div id="kisPart">
-            <div class="fld"><label class="lab" for="fMat"><span><span id="matLab">Z czego ta pryzma</span> <span class="req">*</span></span></label><input class="in" id="fMat" autocomplete="off" placeholder="np. Kukurydza, Trawa / Sianokiszonka"><div class="chips" id="chips"></div>
+            <div class="fld"><label class="lab" for="fMat"><span><span id="matLab">Typ materiału</span> <span class="req">*</span></span></label><input class="in" id="fMat" autocomplete="off" placeholder="Wybierz poniżej albo wpisz, np. Kukurydza – silos 2"><div class="chips" id="chips"></div>
               <label class="chk" for="fInok"><input type="checkbox" id="fInok"> Użyto zakiszacza (inokulantu)</label></div>
             <div class="fld"><label class="lab" for="fDays"><span>Ilość dni kiszenia (planowana) <span class="req">*</span></span><span class="pill" id="planPill"></span></label><input class="in" type="number" inputmode="numeric" min="1" max="365" id="fDays"><div class="pre" id="pre"></div><div class="tip" id="daysTip"></div>
               <div class="fact"><div><b>Faktyczna ilość dni kiszenia od daty przykrycia</b><span id="factSub">Od daty przykrycia do dziś</span></div><output id="factOut">0 dni</output></div></div>
@@ -416,8 +437,24 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
     <section class="panel narrow fpan"><div class="flt" id="hFlt"></div></section>
     <div class="list" id="lHis"></div>
   </section>
+
+  <section class="view" id="v-opcje" hidden>
+    <div class="vhero h-opt narrow"><h2>Opcje</h2><p>Ustawienia aplikacji i Twoje dane</p></div>
+    <section class="panel narrow">
+      <div class="opt-row"><div><h3>Powiadomienia „Do uwagi”</h3><p>Przypomnienia na pulpicie i w magazynach: pryzma gotowa do otwarcia, obchód balotów, kończący się zapas, zgłoszone problemy.</p></div><input type="checkbox" class="sw" id="optAl" aria-label="Powiadomienia Do uwagi"></div>
+      <div class="opt-row"><div><h3>Tryb pokazowy</h3><p>Przykładowe pryzmy, baloty, siano i słoma do wypróbowania aplikacji. Twoje wpisy w tym czasie są bezpieczne i wracają po wyłączeniu. Zmiany w trybie pokazowym się nie zapisują.</p></div><input type="checkbox" class="sw" id="optDemo" aria-label="Tryb pokazowy"></div>
+    </section>
+    <section class="panel narrow optd">
+      <h2 class="ft">📁 Twoje dane</h2>
+      <div class="hb"><button type="button" class="b-g" id="csvBtn">📊 Eksport CSV</button><button type="button" class="ghost" id="bkSave">💾 Pobierz kopię zapasową</button><label class="file">📂 Wczytaj kopię<input type="file" accept=".json,application/json" id="bkLoad"></label></div>
+      <p class="hint">CSV otworzysz w Excelu. Kopię zapasową (.json) wczytasz na nowym telefonie albo po wyczyszczeniu danych.</p>
+      <div id="oldDemo" hidden><p class="hint">W magazynie są przykładowe wpisy wczytane w starszej wersji (<span id="oldDemoN"></span>).</p><div class="hb"><button type="button" class="ghost" id="oldDemoBtn">Usuń przykładowe wpisy</button></div></div>
+      <div class="hb" style="margin-top:16px"><button type="button" class="b-r" id="clearBtn">🗑️ Wyczyść wszystko</button></div>
+    </section>
+  </section>
 </main>
-<footer><div class="lrow" style="justify-content:center;margin-bottom:10px"><button type="button" class="ghost" id="bkSave" style="min-height:44px">💾 Pobierz kopię zapasową</button><label class="file">📂 Wczytaj kopię<input type="file" accept=".json,application/json" id="bkLoad"></label></div>AgroMagazyn • <span id="sync">Wczytywanie…</span></footer>
+<aside class="promo" id="promo" hidden></aside>
+<footer>AgroMagazyn • <span id="sync">Wczytywanie…</span></footer>
 <div id="toast" role="status"><span id="toastTxt"></span><button type="button" id="toastBtn"></button></div>
 </template>
 <script>
@@ -453,23 +490,28 @@ function ill(key){if(key==='pryzma')return svgPile();if(key==='baloty')return sv
   const [k,f]=key.split('|'),c=COL[k]||COL.siano;return f==='Bele'?svgRound(c[0],c[1]):svgBox(c[0],c[1],c[2],f==='Małe kostki'?.72:1)}
 document.querySelectorAll('[data-ill]').forEach(e=>{e.outerHTML=ill(e.dataset.ill)});
 
-const MATS=[['🌽','Kukurydza','y'],['🌿','Trawa / Sianokiszonka','g'],['🍀','Lucerna','m'],['🥔','Wysłodki','s'],['🌾','GPS / Zboża','c'],['🌱','Mieszanka','g']];
+const MATS=[['Trawa','g'],['Kukurydza','y'],['Wysłodki','s'],['Młóto gorzelniane','c'],['Ziarno kukurydzy','y'],['Lucerna','m'],['Koniczyna','m'],['Mieszanka gorzowska','g'],['Mieszanka','g']];
+const SLOMY=['Słoma jęczmienna','Słoma pszeniczna','Słoma żytnia','Słoma owsiana','Słoma rzepakowa','Słoma pszenżytnia','Słoma mieszanka'];
+const ICO={pry:'<svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20.5 8 7h16l6 13.5z" fill="#2b2b2b" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/><path d="M2 20.5 8 7l1.6 13.5z" fill="#8bb04a"/><path d="M5.2 13.4 8.4 13.6" stroke="#5f7f2a" stroke-width="1"/><circle cx="14" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="21" cy="9.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="17.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><circle cx="24.5" cy="15.6" r="2.3" fill="none" stroke="#e9e9e9" stroke-width="1.5"/><path d="M1 21.5h30" stroke="#6b4b2a" stroke-width="1.6" stroke-linecap="round"/></svg>',sia:'<svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#a9bf4a" stroke="#4c5e1c" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#5f7424" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#5f7424" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>',slo:'<svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#f0cd5a" stroke="#7a5d12" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#a8811c" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#a8811c" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>',bal:'<svg class="ni" viewBox="0 0 32 24" aria-hidden="true"><rect x="4" y="3" width="20" height="18" rx="2" fill="#4e5d50" stroke="#1f2a22" stroke-width="1.2"/><ellipse cx="24" cy="12" rx="5" ry="9" fill="#4e5d50" stroke="#1f2a22" stroke-width="1.2"/><path d="M24 12m-1.2 0a1.2 2.2 0 1 0 2.4 0a2.4 4.4 0 1 0-4.8 0a3.6 6.6 0 1 0 7.2 0" fill="none" stroke="#9fb3a2" stroke-width=".9"/><path d="M8 6.5h12M7 11h13M8 15.5h12" stroke="#9fb3a2" stroke-width=".9" stroke-linecap="round" opacity=".7"/></svg>'};
+const PROMO=null; // mały baner na dole, np. {tag:'Partner',txt:'Folia do kiszonek – Agro-Sklep',url:'https://...'}
 const FORMS=['Bele','Małe kostki','Duże kostki'];
 const KIND={pryzma:'Pryzma',baloty:'Baloty kiszonki',siano:'Siano',sloma:'Słoma'};
 const TYPES=[['pryzma','','Kiszonka w pryzmie'],['baloty','','Kiszonka w balotach'],['siano','Bele','Bela siana'],['siano','Małe kostki','Mała kostka siana'],['siano','Duże kostki','Duża kostka siana'],['sloma','Bele','Bela słomy'],['sloma','Małe kostki','Mała kostka słomy'],['sloma','Duże kostki','Duża kostka słomy']];
-const FLT=[['all','Wszystkie'],['pryzma','⛰️ Pryzmy'],['baloty','🛢️ Baloty kiszonki'],['ready','✅ Gotowe do otwarcia'],['ferm','⏳ Kiszą się'],['open','🐄 Otwarte']];
+const FLT=[['all','Wszystkie'],['pryzma',ICO.pry+'Pryzmy'],['baloty',ICO.bal+'Baloty kiszonki'],['ready','✅ Gotowe do otwarcia'],['ferm','⏳ Kiszą się'],['open','🐄 Otwarte']];
 const SFLT=[['all','Wszystkie'],['Bele','Bele'],['Małe kostki','Małe kostki'],['Duże kostki','Duże kostki']];
-const HFLT=[['all','Wszystkie','f-a'],['kiszonki','⛰️ Kiszonka','f-k'],['siano','🌿 Siano','f-s'],['sloma','🌾 Słoma','f-l']];
+const HFLT=[['all','Wszystkie','f-a'],['kiszonki',ICO.pry+'Kiszonka','f-k'],['siano',ICO.sia+'Siano','f-s'],['sloma',ICO.slo+'Słoma','f-l']];
 const F={fDate:'date',fMat:'mat',fCount:'count',fLayers:'layers',fDays:'days',fOpen:'open',fNote:'note',fLen:'len',fWid:'wid',fHei:'hei',fDens:'dens',fHerd:'herd',fDose:'dose',fPerDay:'perDay',fEvery:'every',fLeft:'leftDraft',fSm:'sm',fStan:'stanDraft',fHname:'hname',fPokos:'pokos'};
 const POKOSY=['I','II','III','IV'];
 const TAGS=['🔥 Grzeje się','🍄 Pleśń','💧 Zawilgocone','🐦 Dziury w folii','🐭 Gryzonie','🩹 Załatane','🌡️ Pomiar temp.','👃 Pachnie dobrze','📝 Inne'];
-const VIEWS=['start','dodaj','kiszonki','siano','sloma','historia'];
+const VIEWS=['start','dodaj','kiszonki','siano','sloma','historia','opcje'];
 const KL='agk-local',KM='agk-mode';
 let state={rev:0,items:[],cfg:{h:{}}},mode=lget(KM)==='local'?'local':'loading';
 if(mode==='local'){const x=lget(KL);if(x&&Array.isArray(x.items))state=x}
 const ui=Object.assign({kind:'pryzma',forma:'Bele',filter:'all',hf:'all',sf:'all',lf:'all'},lget(UI)||{});
 let kind=ui.kind,forma=ui.forma,view='start',editId=null,q='',qS='',qL='',dl=null,assets=null,timer=null,sureA=null,sureId=null,clearSure=false,db=null,uid=null,ref=null,unsub=null,writing=false,again=false,dirty=false,cloudOK=false,offline=false,loadTimer=null,logOpen=null,logAll=null,logTag='',calOpen=null;
-const fixCfg=()=>{state.cfg=state.cfg||{};state.cfg.h=state.cfg.h||{}};fixCfg();
+let demoOn=false,real=null;
+const S=()=>demoOn?real:state,setS=x=>{if(demoOn)real=x;else state=x};
+const fixCfg=()=>{[state,real].forEach(o=>{if(o){o.cfg=o.cfg||{};o.cfg.h=o.cfg.h||{}}})};fixCfg();
 
 const T=()=>dnum(todayISO());
 const starchy=m=>/kukurydz|gps|zbo|zbó/i.test(m||'');
@@ -498,8 +540,8 @@ function stTxt(it,i){if(it.done)return `✔️ Zakończone ${pl(it.done)}`;
   return i.st==='ferm'?`⏳ W trakcie kiszenia (zostało ${i.left} ${dni(i.left)})`:i.st==='ready'?(pr(it)?'✅ Gotowa do otwarcia!':'✅ Gotowe do otwarcia!'):`🔓 ${pr(it)?'Otwarta':'Otwarte'} (${pl(it.open)})`}
 const exhausted=it=>pr(it)?(()=>{const s=pile(it);return !!(s&&it.open&&s.remM<=0)})():it.open&&bales(it).left<=0;
 
-const smRange=m=>starchy(m)?[30,35]:/traw|sian|lucern|koniczyn/i.test(m||'')?[50,60]:null;
-const catOf=m=>starchy(m)?'Kukurydza / GPS':/traw|sian|lucern|koniczyn|życic/i.test(m||'')?'Trawa i lucerna':/wysłod|wyslod/i.test(m||'')?'Wysłodki':(m||'').trim();
+const smRange=m=>/ziarn/i.test(m||'')?[60,70]:/młóto|mloto/i.test(m||'')?null:starchy(m)?[30,35]:/gorzowsk/i.test(m||'')?[30,40]:/wysłod|wyslod/i.test(m||'')?[22,28]:/traw|sian|lucern|koniczyn/i.test(m||'')?[50,60]:null;
+const catOf=m=>/ziarn/i.test(m||'')?'Ziarno kukurydzy':starchy(m)?'Kukurydza / GPS':/traw|sian|lucern|koniczyn|życic/i.test(m||'')?'Trawa i lucerna':/wysłod|wyslod/i.test(m||'')?'Wysłodki':(m||'').trim();
 function nextDate(mo,d){const y=new Date().getFullYear();let s=y+'-'+pad(mo)+'-'+pad(d);if(dnum(s)<=T())s=(y+1)+'-'+pad(mo)+'-'+pad(d);return s}
 const harvDef=key=>key.startsWith('siano|')?nextDate(6,1):key.startsWith('sloma|')?nextDate(8,1):key.startsWith('Kukurydza / GPS')?nextDate(9,20):key.startsWith('Trawa i lucerna')?nextDate(5,20):nextDate(10,1);
 const logs=it=>(it.log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.k>a.k?1:-1));
@@ -509,7 +551,7 @@ function logHtml(it){const L=logs(it),show=logAll===it.id?L:L.slice(0,3);let h='
   if(L.length)h+=`<div class="log"><h4>Dziennik (${L.length})</h4>`+show.map(e=>`<div class="le"><time>${pl(e.d)}</time><div><b>${esc(e.t)}</b>${e.n?' '+esc(e.n):''}${e.img?`<img src="/_blob/${encodeURIComponent(e.img)}" alt="Zdjęcie: ${esc(lab(it))}, ${pl(e.d)}" loading="lazy">`:''}</div>${it.done?'':`<button type="button" class="x" data-a="ldel" data-k="${esc(e.k)}" aria-label="Usuń wpis">×</button>`}</div>`).join('')+(L.length>3?`<button type="button" class="addm" data-a="lall">${logAll===it.id?'Zwiń':'Pokaż wszystkie ('+L.length+')'}</button>`:'')+'</div>';
   if(logOpen===it.id)h+=`<div class="lform"><div class="chips" style="margin:0">${TAGS.map(t=>`<button type="button" class="chip${logTag===t?' on':''}" data-a="ltag" data-t="${t}">${t}</button>`).join('')}</div>
     <input class="in ltxt" placeholder="Co zauważyłeś? np. ciepło 40 cm od ściany" autocomplete="off" aria-label="Notatka">
-    <div class="lrow">${assets?'<label class="file">📷 Zdjęcie<input type="file" accept="image/*" class="lfile"></label><span class="fname"></span>':''}</div>
+    <div class="lrow">${assets&&!demoOn?'<label class="file">📷 Zdjęcie<input type="file" accept="image/*" class="lfile"></label><span class="fname"></span>':''}</div>
     <div class="lrow"><button type="button" class="go" data-a="lsave">Zapisz wpis</button><button type="button" class="ghost" data-a="lcancel" style="min-height:46px">Anuluj</button></div></div>`;
   return h}
 
@@ -616,8 +658,8 @@ function render(){
   const hayTile=(L,b,p,word)=>{$(b).textContent=`${sumB(L)} szt.`;$(p).textContent=L.length?`${L.length} ${plf(L.length,'partia','partie','partii')} (${formTxt(L,word)}) w magazynie.`:'Brak partii. Dodaj pierwszą.'};
   hayTile(Sa,'tSiaB','tSiaP','siana');hayTile(Sl,'tSloB','tSloP','słomy');
   $('tHisB').textContent=`${H.length} ${plf(H.length,'zakończona','zakończone','zakończonych')}`;
-  const al0=alerts(null);$('aStartP').hidden=!al0.length;$('aStart').innerHTML=alertHtml(al0);
-  [['kiszonki','aKis','bKis'],['siano','aSia','bSia'],['sloma','aSlo','bSlo']].forEach(([g,a,b])=>{const al=alerts(g),bl=balance(g);
+  const al0=ui.noAl?[]:alerts(null);$('aStartP').hidden=!al0.length;$('aStart').innerHTML=alertHtml(al0);
+  [['kiszonki','aKis','bKis'],['siano','aSia','bSia'],['sloma','aSlo','bSlo']].forEach(([g,a,b])=>{const al=ui.noAl?[]:alerts(g),bl=balance(g);
     $(a+'P').hidden=!al.length;$(a).innerHTML=alertHtml(al);$(b+'P').hidden=!bl.length;$(b).innerHTML=bl.join('')});
   const st=L=>L.map(x=>`<div class="${x[2]||''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
   const cnt=s=>K.filter(it=>info(it).st===s).length;
@@ -635,11 +677,14 @@ function render(){
   hayList(Sa,'lSia','sf',qS,'siana','siano|Bele');hayList(Sl,'lSlo','lf',qL,'słomy','sloma|Bele');
   const HV=H.filter(it=>ui.hf==='all'||grp(it)===ui.hf).sort((a,b)=>b.done.localeCompare(a.done));
   $('lHis').innerHTML=mode==='loading'?loadingP:HV.length?HV.map(histHtml).join(''):'<p class="empty">Nic jeszcze nie zakończyłeś. Gdy pryzma albo partia się skończy, kliknij na niej „Zakończ / Historia”, a trafi tutaj.</p>';
-  const lg=legacySrc(),ln=lg.reduce((a,b)=>a+b[1].length,0);$('legacy').hidden=!ln||mode==='loading';if(ln)$('legTxt').textContent=`Na tym urządzeniu są wpisy z wcześniejszej wersji apki (${ln}), których nie ma w Twojej ewidencji.`;
+  const lg=legacySrc(),ln=lg.reduce((a,b)=>a+b[1].length,0);$('legacy').hidden=!ln||mode==='loading'||demoOn;if(ln)$('legTxt').textContent=`Na tym urządzeniu są wpisy z wcześniejszej wersji apki (${ln}), których nie ma w Twojej ewidencji.`;
   $('clearBtn').textContent=clearSure?'Na pewno wyczyścić wszystko?':'🗑️ Wyczyść wszystko';$('clearBtn').classList.toggle('sure',clearSure);
+  $('demoBar').hidden=!demoOn;$('optAl').checked=!ui.noAl;$('optDemo').checked=demoOn;
+  const od=demoOn?0:state.items.filter(x=>x.demo).length;$('oldDemo').hidden=!od;$('oldDemoN').textContent=od;
   syncTxt();
 }
 function syncTxt(){const s=$('sync');$('localNote').hidden=mode!=='local'||!!lget('agm-note-ok');
+  if(demoOn){s.textContent='Tryb pokazowy: przykładowe dane, zmiany nie są zapisywane.';return}
   if(mode==='loading'){s.textContent='Łączenie z Twoim kontem…';return}
   if(mode==='cloud'){s.textContent=offline?'Brak połączenia z kontem. Zmiany wyślę, gdy wróci sieć.':(writing||timer)?'Zapisywanie…':'Magazyn zapisany na Twoim koncie Claude. Widzisz go tylko Ty, na każdym urządzeniu.';return}
   s.textContent='Dane zapisane w pamięci tego telefonu. Rób kopię zapasową.';}
@@ -647,10 +692,10 @@ function toast(msg,btn,fn){$('toastTxt').textContent=msg;const b=$('toastBtn');b
   const t=$('toast');t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),btn?5500:4000)}
 
 /* storage */
-function save(){if(mode==='cloud'){lput('agk-cloud-'+uid,state);clearTimeout(timer);timer=setTimeout(()=>{timer=null;write()},800)}else if(mode==='local')lput(KL,state);syncTxt()}
-function commit(msg,btn,fn){state.rev=Date.now();dirty=true;save();render();if(msg)toast(msg,btn,fn)}
+function save(){if(demoOn){syncTxt();return}if(mode==='cloud'){lput('agk-cloud-'+uid,state);clearTimeout(timer);timer=setTimeout(()=>{timer=null;write()},800)}else if(mode==='local')lput(KL,state);syncTxt()}
+function commit(msg,btn,fn){state.rev=Date.now();if(!demoOn)dirty=true;save();render();if(msg)toast(msg,btn,fn)}
 function write(){if(!ref||mode!=='cloud')return;if(writing){again=true;return}
-  const body=JSON.parse(JSON.stringify(state)),size=JSON.stringify(body).length;
+  const body=JSON.parse(JSON.stringify(S())),size=JSON.stringify(body).length;
   if(size>250000){toast('Magazyn jest za duży do zapisu. Usuń stare pozycje z historii albo wpisy z dziennika.');return}
   if(size>200000)toast('Magazyn zbliża się do limitu miejsca. Usuń stare pozycje z historii.');
   writing=true;syncTxt();
@@ -660,7 +705,7 @@ function write(){if(!ref||mode!=='cloud')return;if(writing){again=true;return}
     else goLocal('Nie możesz zapisywać na koncie w tej apce, więc zapisuję na tym urządzeniu.');
     syncTxt()})}
 function goLocal(msg){mode='local';lput(KM,'local');if(unsub){unsub();unsub=null}clearTimeout(loadTimer);
-  if(dirty||state.items.length)lput(KL,state);else{const x=lget(KL);if(x&&Array.isArray(x.items))state=x}
+  if(dirty||S().items.length)lput(KL,S());else{const x=lget(KL);if(x&&Array.isArray(x.items))setS(x)}
   fixCfg();if(msg)toast(msg);render()}
 async function boot(){
   if(!(window.claude&&window.claude.use))return goLocal();
@@ -669,19 +714,19 @@ async function boot(){
   if(!d||!id)return goLocal();
   db=d;uid=id;ref=db.collection('data/users/'+uid).doc('farm');
   mode='cloud';lput(KM,'cloud');
-  const cache=lget('agk-cloud-'+uid);if(!dirty&&cache&&Array.isArray(cache.items)){state=cache;fixCfg()}
+  const cache=lget('agk-cloud-'+uid);if(!dirty&&cache&&Array.isArray(cache.items)){setS(cache);fixCfg()}
   render();
   loadTimer=setTimeout(()=>{if(!cloudOK){offline=true;syncTxt()}},10000);
   unsub=ref.onSnapshot(snap=>{const fresh=!snap.metadata.fromCache;
     if(fresh){cloudOK=true;offline=false;clearTimeout(loadTimer)}
-    if(snap.exists){const r=snap.data();if(r&&Array.isArray(r.items)&&(r.rev||0)>(state.rev||0)&&!dirty){state=JSON.parse(JSON.stringify(r));fixCfg();lput('agk-cloud-'+uid,state);render()}}
+    if(snap.exists){const r=snap.data();if(r&&Array.isArray(r.items)&&(r.rev||0)>(S().rev||0)&&!dirty){setS(JSON.parse(JSON.stringify(r)));fixCfg();lput('agk-cloud-'+uid,S());render()}}
     else if(fresh&&!dirty&&!state.items.length)render();
     if(fresh&&dirty&&!writing&&!timer)timer=setTimeout(()=>{timer=null;write()},300);
     syncTxt()},()=>{offline=true;syncTxt()});
 }
 function legacySrc(){const out=[],v1=lget('agrokiszonka-v1');
-  if(v1&&Array.isArray(v1.items)&&!lget('agk-v1-done')){const it=v1.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-v1-done',it])}
-  if(mode==='cloud'){const lc=lget(KL);if(lc&&Array.isArray(lc.items)&&!lget('agk-local-done-'+uid)){const it=lc.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-local-done-'+uid,it])}}
+  if(v1&&Array.isArray(v1.items)&&!lget('agk-v1-done')){const it=v1.items.filter(x=>!x.demo&&!S().items.some(y=>y.id===x.id));if(it.length)out.push(['agk-v1-done',it])}
+  if(mode==='cloud'){const lc=lget(KL);if(lc&&Array.isArray(lc.items)&&!lget('agk-local-done-'+uid)){const it=lc.items.filter(x=>!x.demo&&!S().items.some(y=>y.id===x.id));if(it.length)out.push(['agk-local-done-'+uid,it])}}
   return out}
 const KEYS=['id','kind','mat','forma','pdFrom','pokos','date','days','open','done','note','count','inok','len','wid','hei','dens','herd','dose','leftM','leftAt','layers','perDay','taken','every','check','sm','demo'];
 const isD=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -717,7 +762,7 @@ function setKind(k,fo){kind=k;if(fo)forma=fo;ui.kind=k;ui.forma=forma;lput(UI,ui
   $('fSub').textContent=(editId?'Edytujesz: ':'Krok 2: ')+(p?'kiszonka w pryzmie':bl?'kiszonka w balotach':`${forma.toLowerCase()} ${hw}`);
   $('dateLab').textContent=p?'Data przykrycia':bl?'Data owinięcia':'Data sprasowania';
   $('kisPart').hidden=h;$('rowHname').hidden=!h;$('rowPokos').hidden=!(bl||k==='siano');$('countRow').hidden=p;$('layWrap').hidden=!bl;$('rowPer').hidden=p;
-  $('matLab').textContent=p?'Z czego ta pryzma':'Z czego te baloty';
+  $('matLab').textContent='Typ materiału';$('hnLab').textContent=k==='sloma'?'Typ słomy':'Nazwa partii';$('fHname').placeholder=k==='sloma'?'Wybierz poniżej albo wpisz własną nazwę':'np. Siano łąkowe';$('hChips').hidden=k!=='sloma';
   $('openLab').textContent=p?'Kiedy została otwarta':bl?'Kiedy otwarte':'Od kiedy pobierasz';
   $('openHint').textContent=p?'Zostaw puste, jeśli pryzma jest jeszcze zamknięta. Możesz otworzyć ją później jednym kliknięciem.':bl?'Zostaw puste, jeśli są jeszcze zamknięte. Pierwszy „−1 balot” ustawi datę sam.':'Zostaw puste, jeśli jeszcze nie bierzesz z tej partii. Od tej daty odejmuje się dzienne pobranie.';
   $('rowStan').hidden=p||!editId;
@@ -725,7 +770,7 @@ function setKind(k,fo){kind=k;if(fo)forma=fo;ui.kind=k;ui.forma=forma;lput(UI,ui
   $('saveBtn').textContent=editId?'✓ Zapisz zmiany':'💾 Zapisz w magazynie';$('cancelEdit').hidden=!editId;}
 function formUI(){const v=readForm(),m=v.mat.trim(),d=+v.days,st=starchy(m),k=kind;
   if(k==='pryzma'||k==='baloty'){
-    $('chips').innerHTML=MATS.map(x=>`<button type="button" class="chip c-${x[2]}${m===x[1]?' on':''}" data-m="${x[1]}">${x[0]} ${x[1]}</button>`).join('');
+    $('chips').innerHTML=MATS.map(x=>`<button type="button" class="chip c-${x[1]}${m===x[0]?' on':''}" data-m="${x[0]}">${x[0]}</button>`).join('');
     const pre=st?[[28,'4 tyg.'],[42,'6 tyg.'],[56,'8 tyg.'],[84,'12 tyg.']]:[[30,'30 dni'],[42,'42 dni (Std)'],[60,'60 dni']];
     $('pre').style.gridTemplateColumns=`repeat(${pre.length},minmax(0,1fr))`;
     $('pre').innerHTML=pre.map(n=>`<button type="button" class="chip${d===n[0]?' on':''}" data-d="${n[0]}">${n[1]}</button>`).join('');
@@ -735,6 +780,7 @@ function formUI(){const v=readForm(),m=v.mat.trim(),d=+v.days,st=starchy(m),k=ki
     const r=smRange(m),sm=v.sm===''?null:+v.sm;$('smPill').hidden=!r;if(r)$('smPill').textContent=`cel: ${r[0]}–${r[1]}%`;
     $('smTip').innerHTML=r&&sm!=null?(sm<r[0]?`<b>${fmt(sm)}% to za mokro.</b> `+(st?'Kiszonka będzie zbyt mokra i źle się zakisi.':'Ponad 50% wody sprzyja fermentacji masłowej.'):sm>r[1]?`<b>${fmt(sm)}% to za sucho.</b> Materiał trudno dobrze ubić.`:''):'';
     const a=+$('mwA').value,b2=+$('mwB').value;$('mwOut').textContent=a>0&&b2>0&&b2<a?`SM = ${fmt(b2)} g ÷ ${fmt(a)} g × 100 = ${fmt(b2/a*100)}%`:'Odważ ok. 150 g zielonki i susz w mikrofalówce krótkimi seriami, aż masa przestanie spadać.';}
+  if(k==='sloma')$('hChips').innerHTML=SLOMY.map(x=>`<button type="button" class="chip c-c${v.hname===x?' on':''}" data-hn="${x}">${x}</button>`).join('');
   $('pokChips').innerHTML=POKOSY.map(x=>`<button type="button" class="chip${v.pokos===x?' on':''}" data-pk="${x}" aria-pressed="${v.pokos===x}">${x} pokos</button>`).join('');
   $('leftRow').style.visibility=v.open?'visible':'hidden';
   let c='';
@@ -751,6 +797,7 @@ function resetForm(){editId=null;fill({});setKind(kind);formUI();sdel(DR)}
 
 document.addEventListener('click',e=>{const t=e.target.closest('.ty');if(t){setKind(t.dataset.k,t.dataset.fo||null);formUI()}});
 $('pokChips').onclick=e=>{const b=e.target.closest('[data-pk]');if(b){$('fPokos').value=$('fPokos').value===b.dataset.pk?'':b.dataset.pk;formUI()}};
+$('hChips').onclick=e=>{const b=e.target.closest('[data-hn]');if(b){$('fHname').value=b.dataset.hn;formUI()}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-m]');if(b){$('fMat').value=b.dataset.m;formUI()}};
 $('pre').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('fDays').value=b.dataset.d;formUI()}};
 $('clearOpen').onclick=()=>{$('fOpen').value='';formUI()};
@@ -846,11 +893,20 @@ function demo(){const t=T(),d=n=>iso(t-n);return [
   {id:'d11'+t,kind:'pryzma',mat:'Kukurydza zeszłoroczna (Silos nr 3)',date:d(210),days:42,open:d(150),done:d(25),note:'Zużyta w całości przed nowym zbiorem',inok:true,log:[],demo:true},
   {id:'d12'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe',pokos:'III',date:d(180),count:55,perDay:1,open:d(90),done:d(32),note:'Skarmione w okresie jesiennym',taken:0,log:[],demo:true},
   {id:'d13'+t,kind:'sloma',forma:'Duże kostki',mat:'Słoma owsiana',date:d(195),count:40,perDay:0.5,open:d(100),done:d(40),note:'Zużyta na ściółkę',taken:0,log:[],demo:true}]}
-$('demoBtn').onclick=()=>{state.items=state.items.filter(x=>!x.demo).concat(demo());commit('Wczytano przykładowe dane (Twoje wpisy zostały).')};
-$('clearBtn').onclick=()=>{if(!clearSure){clearSure=true;render();clearTimeout(clearSure.t);setTimeout(()=>{clearSure=false;render()},4000);return}
+function demoMode(on,quiet){on=!!on;if(on===demoOn)return;
+  if(on){if(timer){clearTimeout(timer);timer=null;write()}real=state;state={rev:Date.now(),items:demo(),cfg:{h:{}}};demoOn=true}
+  else{state=real;real=null;demoOn=false;if(mode==='cloud'&&dirty&&!writing&&!timer)timer=setTimeout(()=>{timer=null;write()},300)}
+  ui.demo=on?1:0;lput(UI,ui);
+  if(editId){editId=null;fill({});setKind(kind);formUI()}
+  if(!quiet){render();toast(on?'Włączono tryb pokazowy. Twoje wpisy są bezpieczne.':'Wyłączono tryb pokazowy. Wróciły Twoje wpisy.')}}
+$('optDemo').onchange=e=>demoMode(e.target.checked);
+$('demoOff').onclick=()=>demoMode(false);
+$('optAl').onchange=e=>{ui.noAl=e.target.checked?0:1;lput(UI,ui);render();toast(ui.noAl?'Powiadomienia „Do uwagi” wyłączone.':'Powiadomienia „Do uwagi” włączone.')};
+$('oldDemoBtn').onclick=()=>{if(demoOn)return;const copy=state.items.slice();state.items=state.items.filter(x=>!x.demo);commit('Usunięto przykładowe wpisy.','Cofnij',()=>{state.items=copy;$('toast').classList.remove('show');commit('Przywrócono.')})};
+$('clearBtn').onclick=()=>{if(demoOn)return toast('Wyłącz tryb pokazowy, aby czyścić swoje dane.');if(!clearSure){clearSure=true;render();clearTimeout(clearSure.t);setTimeout(()=>{clearSure=false;render()},4000);return}
   clearSure=false;const copy=JSON.parse(JSON.stringify(state));state.items=[];state.cfg={h:{}};
   commit('Wyczyszczono cały magazyn.','Cofnij',()=>{state=copy;fixCfg();$('toast').classList.remove('show');commit('Przywrócono dane.')})};
-document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.demo)$('demoBtn').click()});
+document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.demo)demoMode(true)});
 $('legGo').onclick=()=>{let n=0;legacySrc().forEach(([k,it])=>{n+=mergeIn(it);lput(k,1)});commit(`Przeniesiono ${n} ${plf(n,'wpis','wpisy','wpisów')} do Twojej ewidencji.`)};
 $('legSkip').onclick=()=>{legacySrc().forEach(([k])=>lput(k,1));render()};
 
@@ -867,12 +923,14 @@ $('csvBtn').onclick=()=>{
       return [grp(it)==='kiszonki'?'Kiszonki':KIND[it.kind],pr(it)?'Pryzma':isB(it)?'Baloty kiszonki':KIND[it.kind],hay(it)?it.forma+(it.mat&&it.mat!==it.forma?' – '+it.mat:''):it.mat,it.pokos?it.pokos:'',kis(it)?(it.inok?'tak':'nie'):'',pr(it)?'':it.count,pl(it.date),kis(it)?it.days:'',kis(it)?pl(i.plan):'',pl(it.open),pl(it.done),stTxt(it,i).replace(/^\S+\s/,''),
         s?n1(s.total):'',s&&!it.done?n1(s.remT):'',s&&!it.done?n1(s.remM):'',b&&!it.done?b.left:'',b&&b.pd?n1(b.pd):'',it.done?'':s?(s.days??''):b?(b.days??''):'',s&&s.posuw!=null?n1(s.posuw):'',isB(it)&&b.layers?b.layers:'',it.sm??'',L.length?pl(L[0].d)+' '+L[0].t+(L[0].n?': '+L[0].n:''):'',it.note]}));
   saveOrCopy('agromagazyn-'+todayISO()+'.csv','﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'CSV')};
-$('bkSave').onclick=()=>saveOrCopy('agromagazyn-kopia-'+todayISO()+'.json',JSON.stringify({app:'AgroMagazyn',v:3,exported:todayISO(),items:state.items,cfg:state.cfg},null,1),'kopię');
-$('bkLoad').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(x){return toast('To nie jest plik kopii AgroMagazynu.')}
+$('bkSave').onclick=()=>saveOrCopy('agromagazyn-kopia-'+todayISO()+'.json',JSON.stringify({app:'AgroMagazyn',v:3,exported:todayISO(),items:S().items,cfg:S().cfg},null,1),'kopię');
+$('bkLoad').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(demoOn)return toast('Wyłącz tryb pokazowy, aby wczytać kopię.');f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(x){return toast('To nie jest plik kopii AgroMagazynu.')}
   if(!d||!Array.isArray(d.items))return toast('To nie jest plik kopii AgroMagazynu.');
   const n=mergeIn(d.items);if(d.cfg&&d.cfg.h&&typeof d.cfg.h==='object')Object.keys(d.cfg.h).forEach(k=>{if(isD(d.cfg.h[k]))state.cfg.h[k]=d.cfg.h[k]});
   commit(n?`Wczytano ${n} ${plf(n,'pozycję','pozycje','pozycji')} z kopii.`:'W kopii nie było poprawnych pozycji.')},()=>toast('Nie udało się odczytać pliku.'))};
 
+if(ui.demo)demoMode(true,true);
+if(PROMO&&PROMO.url){const a=document.createElement('a');a.href=PROMO.url;a.target='_blank';a.rel='noopener';a.innerHTML=`<small>${esc(PROMO.tag||'Partner')}</small><span>${esc(PROMO.txt||'')}</span>`;$('promo').appendChild(a);$('promo').hidden=false}
 const dr=sget(DR);
 if(dr){editId=dr.editId&&state.items.some(x=>x.id===dr.editId)?dr.editId:null;fill(dr);kind=dr.kind||kind;forma=dr.forma||forma}else fill({});
 setKind(kind);formUI();route();render();
