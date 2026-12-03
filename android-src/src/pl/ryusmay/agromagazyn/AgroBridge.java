@@ -15,6 +15,9 @@ import java.nio.charset.StandardCharsets;
 public class AgroBridge {
     private final Activity act;
     public AgroBridge(Activity a) { act = a; }
+    @JavascriptInterface public void reload() { ((MainActivity) act).reloadPage(); }
+    @JavascriptInterface public void getApk() { ((MainActivity) act).openApk(); }
+    @JavascriptInterface public int webVersion() { return ((MainActivity) act).webVersion(); }
         @JavascriptInterface
         public String saveFile(String name, String mime, String data) {
             try {
