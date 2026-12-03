@@ -1,28 +1,13 @@
-AgroMagazyn to prosta ewidencja pasz i ściółki dla gospodarstwa. Kiszonka w pryzmach i balotach, siano i słoma w belach i kostkach – wszystko w jednym miejscu, w telefonie, także bez zasięgu.
+AgroMagazyn pomaga ogarnąć zapasy w gospodarstwie: kiszonkę, siano i słomę. Wpisujesz, co masz, a aplikacja liczy, ile zostało i na ile wystarczy.
 
-KISZONKA
-• Pryzmy i baloty z typem materiału: trawa, kukurydza, wysłodki, młóto, ziarno kukurydzy, lucerna, koniczyna, mieszanka gorzowska i inne
-• Plan otwarcia według czasu kiszenia i zakiszacza, licznik faktycznych dni kiszenia
-• Ostrzeżenie, gdy pryzma ma być otwarta za wcześnie
-• Sucha masa z prostym testem w mikrofalówce i podpowiedzią, czy materiał nie jest za mokry albo za suchy
-• Zapas i posuw pryzmy: ile ton zostało i na ile dni starczy
-• Obchody balotów i dziennik: dziury w folii, pleśń, pomiary temperatury
+Co potrafi:
+• Pryzmy i baloty kiszonki – kiedy można otworzyć, ile dni się kisi, ile zostało
+• Bele i kostki siana oraz słomy – z pokosem i rodzajem słomy
+• Codzienne pobieranie odejmuje się samo, a stan poprawisz jednym przyciskiem (+1, −1, +5, −5)
+• Przypomina o tym, co ważne: pryzma gotowa do otwarcia, obchód balotów, kończący się zapas
+• Historia zakończonych pryzm i partii
+• Eksport do Excela i kopia zapasowa
 
-SIANO I SŁOMA
-• Partie bel, małych i dużych kostek, z typem słomy i pokosem (I–IV)
-• Dzienne pobranie odejmowane automatycznie
-• Szybka korekta stanu przyciskami −5, −1, +1, +5 sztuk, z cofnięciem
-• Ile sztuk zostało i na ile dni wystarczy
+Działa bez internetu. Bez konta i bez reklam – Twoje dane zostają w telefonie.
 
-PLANOWANIE
-• Panel „Do uwagi”: pryzma gotowa do otwarcia, obchód balotów, kończący się zapas
-• Bilans do nowych zbiorów z rezerwą
-• Przypomnienia do kalendarza Google lub Outlook
-
-HISTORIA I DANE
-• Archiwum zakończonych pryzm i partii: ile było, ile się kisiło, kiedy skończone
-• Eksport do CSV (Excel) i kopia zapasowa do pliku
-• Tryb pokazowy z przykładowymi danymi – wypróbuj aplikację bez wpisywania własnych
-
-PRYWATNOŚĆ
-Twoje wpisy zostają w telefonie. Bez konta, bez reklam, bez śledzenia.
+Chcesz najpierw zobaczyć, jak to działa? Włącz tryb pokazowy z przykładowymi danymi.
