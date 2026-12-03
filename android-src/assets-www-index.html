@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2c5b3d">
+<meta name="description" content="Magazyn pasz i ściółki: kiszonki, siano, słoma i historia zapasów.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AgroMagazyn">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>AgroMagazyn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE everyday farm tool, rebuilt to the friend's AgroMagazyn design
+   IDEA a farmyard store-room board: one tile per store (silage, hay, straw, history) drawn as the thing it holds
+   PICTURE flat outlined illustrations of a silage clamp, wrapped bale, round bale and square bales on every tile and type card
+   COLOUR farm green header with straw-yellow rule, warm cream ground, white cards, green/amber/blue states
+   TYPE Inter 800 headings, Inter text
+   LAYOUT hub of 5 tiles (1 column phone, 2 columns wider); sub-views one calm column with a chip nav in the header */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ea,#0e1712);--card:light-dark(#fff,#16231b);--ink:light-dark(#18271f,#e7efe9);--head:light-dark(#172033,#eef2f6);--mut:light-dark(#5f6b78,#9fb1a6);--line:light-dark(#e3e1d8,#2a3b31);--soft:light-dark(#f5f6f2,#1c2b22);--brand:light-dark(#1f6a46,#24855a);--hero:light-dark(#2c5b3d,#163526);--yel:#f2c230;--rd:light-dark(#2a9d62,#3cc47f);--rdb:light-dark(#e3f6ea,#123222);--fm:light-dark(#ef9f12,#f2b440);--fmb:light-dark(#fff4d6,#352a0e);--op:light-dark(#3793dc,#5aaef0);--opb:light-dark(#e5f1fb,#0f2a40);--out:#1d2430}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+[hidden]{display:none!important}
+.hero{position:sticky;top:0;z-index:5;padding-top:max(12px,env(safe-area-inset-top))!important;background:linear-gradient(100deg,#264f36,#3a6b48);color:#f1f7f2;border-bottom:5px solid var(--yel);padding:12px max(16px,4vw);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.hin{max-width:1120px;margin:0 auto}
+.brand{display:flex;gap:14px;align-items:center}
+.logo{width:52px;height:52px;flex:none}
+.bt{flex:1}
+h1{margin:0;font-size:clamp(24px,5vw,30px);line-height:1.05;letter-spacing:-.02em;font-weight:800}
+.hero p{margin:3px 0 0;color:#cfe2d6;font-size:14px;line-height:1.35}
+.home{flex:none;background:var(--yel);color:#1a1a1a;font-weight:800;text-decoration:none;border-radius:16px;padding:10px 14px;line-height:1.2;text-align:center;font-size:15px;box-shadow:0 3px 0 #b48d14}
+.vnav{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding:10px 0 2px;border-top:1px solid rgba(255,255,255,.15);scrollbar-width:none}
+.vnav::-webkit-scrollbar{display:none}
+.vnav a{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:14px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.vnav a.on{background:var(--yel);color:#1a1a1a}
+.wrap{max-width:1120px;margin:0 auto;padding:20px max(16px,4vw) 8px}
+.view{display:grid;gap:16px}
+.narrow{max-width:760px;margin:0 auto;width:100%}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px}
+.center{padding:22px}
+.eye{display:inline-block;background:var(--rdb);color:light-dark(#1f6b42,#7fe0ad);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px;border-radius:10px;padding:6px 12px}
+.center h2{font-size:clamp(30px,6vw,40px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 8px;color:var(--head);font-weight:800}
+.center p{margin:0 0 16px;color:var(--mut);font-size:17px}
+.hb{display:flex;flex-wrap:wrap;gap:10px}
+.hb button{min-height:48px;border-radius:14px;font-weight:700;font-size:16px;padding:0 18px;border:2px solid transparent}
+.b-g{background:var(--brand);color:#fff}
+.b-y{background:light-dark(#fdf3cf,#3a3110);border-color:light-dark(#f0d675,#6b5a1c)!important;color:light-dark(#4a3700,#f2d77a)}
+.b-r{background:light-dark(#fdf0f1,#3a1518);border-color:light-dark(#f2c8cd,#6b2a31)!important;color:light-dark(#b02a3a,#f19aa5)}
+.b-r.sure{background:#c93a33;color:#fff}
+.tiles{display:grid;gap:16px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t-add{grid-column:1/-1}}
+.tile{position:relative;display:block;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:22px 22px 24px;text-decoration:none;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.tile:hover{box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.tile:active{transform:scale(.99)}
+.tile svg.ill{width:150px;height:94px;display:block}
+.tile h3{font-size:clamp(24px,5vw,30px);line-height:1.1;margin:16px 0 6px;letter-spacing:-.02em;font-weight:800;color:var(--head)}
+.tile p{margin:0;color:var(--mut);font-size:16px}
+.tb{position:absolute;top:22px;right:22px;font-weight:800;font-size:16px;border-radius:999px;padding:6px 16px;border:2px solid;white-space:nowrap}
+.pb-g{background:light-dark(#dcf5e6,#123222);color:light-dark(#1f6b42,#7fe0ad);border-color:light-dark(#9fdcb9,#2c6b48)}
+.pb-y{background:light-dark(#fdf3cf,#3a3110);color:light-dark(#4a3700,#f2d77a);border-color:light-dark(#f0d675,#6b5a1c)}
+.pb-l{background:light-dark(#eef7d3,#243112);color:light-dark(#3f5110,#c7e086);border-color:light-dark(#cfe59a,#4a6320)}
+.t-add{background:linear-gradient(160deg,#25583c,#12301f);border-color:#12301f;color:#fff}
+.t-add h3{color:#fff}
+.t-add p{color:#d5e8dc}
+.t-add .tb{background:rgba(242,194,48,.12);border-color:#8b7a2a;color:var(--yel)}
+.plus{width:84px;height:84px;border-radius:22px;background:var(--yel);border:3px solid var(--out);display:grid;place-items:center}
+.t-his .chip2{display:inline-block;background:light-dark(#eef2f7,#1c2733);border:2px solid light-dark(#d3dbe6,#2c3a4a);border-radius:999px;padding:6px 16px;font-weight:800;color:var(--head)}
+.hrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t-his .tb{position:static}
+.t-his svg.ill{margin:14px 0 0 auto;width:96px;height:96px;background:light-dark(#eef2f7,#1c2733);border:2px solid light-dark(#d3dbe6,#2c3a4a);border-radius:22px;padding:10px}
+.vh h2{margin:0;font-size:clamp(28px,6vw,38px);line-height:1.05;letter-spacing:-.02em;color:var(--head);font-weight:800}
+.vh p{margin:6px 0 0;color:var(--mut)}
+.fp{padding:0;overflow:hidden}
+.fhead{background:linear-gradient(160deg,#173a28,#0f2a1d);color:#fff;padding:22px}
+.fhead h2{margin:0;font-size:clamp(26px,5.5vw,34px);line-height:1.08;letter-spacing:-.02em;font-weight:800}
+.fhead p{margin:6px 0 0;color:#a9e6c1}
+.fbody{padding:18px}
+.step{margin:4px 0 10px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.gk,.gh{margin:12px 0 8px;font-size:17px;font-weight:800}
+.gk{color:light-dark(#1f6b42,#7fe0ad)}
+.gh{color:light-dark(#8a4b14,#f2b97a)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:720px){.tgrid.h6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ty{display:grid;justify-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 8px;font-weight:800;font-size:16px;line-height:1.2;text-align:center;color:var(--head);min-height:130px}
+.ty svg{width:110px;height:68px}
+.ty.on{border-color:var(--brand);background:var(--rdb);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+hr.sep{border:0;border-top:2px solid var(--line);margin:18px 0}
+h2.ft{margin:0 0 14px;font-size:22px;line-height:1.15;font-weight:800;display:flex;align-items:center;gap:10px;color:var(--head)}
+.mark{width:7px;height:22px;border-radius:4px;background:var(--fm)}
+.fld{margin-bottom:14px}
+.lab{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;font-size:16px;margin-bottom:6px;color:var(--head)}
+.opt{font-weight:500;color:var(--mut)}
+.req{color:#d8433b}
+.in{width:100%;min-height:52px;border:2px solid var(--line);border-radius:16px;background:var(--soft);padding:0 16px;font-size:17px}
+.in:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%,transparent)}
+.orow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.orow button{min-height:52px;border:0;border-radius:16px;background:light-dark(#e6ebf2,#243140);font-weight:700;padding:0 16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:2px solid var(--line);background:var(--soft);border-radius:12px;min-height:38px;padding:0 12px;font-size:15px;font-weight:700}
+.chip.on{border-color:var(--rd);background:var(--rdb);color:var(--rd)}
+.c-y{background:light-dark(#fdf6d8,#332b10);border-color:light-dark(#f0dc8a,#5b4c1a)}
+.c-g{background:light-dark(#e6f7ec,#13301f);border-color:light-dark(#a9e0bf,#2b5e40)}
+.c-m{background:light-dark(#ecf8ef,#13301f);border-color:light-dark(#b9e6c7,#2b5e40)}
+.c-s{background:light-dark(#eef1f6,#1c2733);border-color:light-dark(#d3dbe6,#2c3a4a)}
+.c-c{background:light-dark(#fff8e6,#332b10);border-color:light-dark(#f3dfa0,#5b4c1a)}
+.chip.on.c-y,.chip.on.c-g,.chip.on.c-m,.chip.on.c-s,.chip.on.c-c{border-color:var(--brand);box-shadow:0 0 0 2px color-mix(in srgb,var(--brand) 35%,transparent)}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--brand);flex:none}
+.pill{font-size:15px;font-weight:700;color:light-dark(#145a36,#7fe0ad);background:var(--rdb);border-radius:12px;padding:4px 12px;white-space:nowrap}
+.pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.pre .chip{min-height:46px}
+.fact{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:2px solid light-dark(#cdd8d2,#2c3a33);background:var(--soft);border-radius:18px;padding:14px 16px;margin-top:12px}
+.fact b{display:block;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--head)}
+.fact span{font-size:14px;color:var(--mut)}
+.fact output{background:var(--brand);color:var(--yel);font-weight:800;font-size:22px;border-radius:14px;padding:8px 16px;white-space:nowrap}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.tip{font-size:14px;line-height:1.45;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:8px}
+.tip:empty{display:none}
+.tip b{color:light-dark(#8a4b00,#f2c46a)}
+.r2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sub{display:block;font-size:13px;color:var(--mut);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.more{border:2px dashed var(--line);border-radius:16px;padding:0 14px;margin-bottom:14px}
+details.more[open]{padding-bottom:4px}
+details.more summary{min-height:50px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none;gap:8px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"＋";color:var(--brand);font-weight:800}
+details.more[open] summary::before{content:"－"}
+.calc{font-size:15px;font-weight:600;background:var(--rdb);color:light-dark(#145a36,#7fe0ad);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.calc:empty{display:none}
+#fErr{color:#d8433b;font-size:14px;font-weight:600;margin:0 0 10px}
+#fErr:empty{display:none}
+.act{display:flex;gap:8px}
+.go{flex:1;min-height:54px;border:0;border-radius:16px;background:var(--brand);color:#fff;font-weight:800;font-size:18px;box-shadow:0 4px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--brand) 60%,#000)}
+.ghost{min-height:54px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:700;padding:0 16px}
+.srch{position:relative;margin-bottom:10px}
+.srch .in{padding-left:42px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mut)}
+.flt{display:flex;flex-wrap:wrap;gap:6px}
+.flt button{min-height:40px;border:2px solid var(--line);background:var(--soft);border-radius:12px;padding:0 12px;font-size:14px;font-weight:700}
+.flt button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.list{display:grid;gap:14px}
+@media(min-width:980px){.list{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px}
+.card.ferm{border-color:color-mix(in srgb,var(--fm) 55%,transparent)}
+.card.ready{border-color:color-mix(in srgb,var(--rd) 60%,transparent)}
+.card.open{border-color:color-mix(in srgb,var(--op) 45%,transparent)}
+.card.hl{box-shadow:0 0 0 4px color-mix(in srgb,var(--yel) 60%,transparent)}
+.card .cill{position:absolute;top:14px;right:14px;width:74px;height:46px}
+.bdg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.b{font-size:13px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--soft);border:1px solid var(--line)}
+.b.ferm{background:var(--fmb);color:light-dark(#8a5a00,#f2c46a);border-color:color-mix(in srgb,var(--fm) 45%,transparent)}
+.b.ready{background:var(--rdb);color:var(--rd);border-color:color-mix(in srgb,var(--rd) 45%,transparent)}
+.b.open{background:var(--opb);color:var(--op);border-color:color-mix(in srgb,var(--op) 45%,transparent)}
+.b.done{background:light-dark(#eef2f7,#1c2733);color:var(--head)}
+.b.demo{font-weight:600;color:var(--mut);background:none;border-style:dashed}
+.card h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.01em;font-weight:800;color:var(--head)}
+.note{margin:4px 0 0;color:var(--mut);font-size:15px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+.grid dt{font-size:13px;color:var(--mut)}
+.grid dd{margin:0;font-weight:700;font-size:16px;white-space:nowrap}
+.grid dd.no{color:var(--mut);font-weight:500}
+.prog{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600}
+.prog b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:10px;border-radius:6px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .5s ease}
+.ferm .bar i{background:var(--fm)}.ready .bar i{background:var(--rd)}.open .bar i{background:var(--op)}
+.card .bar.sbar i{background:var(--brand)}
+.stock{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:12px}
+.small{font-size:14px;color:var(--mut);margin:8px 0 0}
+.warn{display:flex;gap:8px;font-size:14px;font-weight:600;line-height:1.4;color:light-dark(#7a4300,#f2c46a);background:var(--fmb);border-radius:10px;padding:8px 10px;margin-top:8px}
+.addm{border:0;background:none;color:var(--brand);font-weight:700;font-size:14px;padding:8px 0 0;min-height:36px;text-decoration:underline}
+.cact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cact button{min-height:44px;border-radius:12px;font-weight:700;font-size:15px;padding:0 14px;border:2px solid var(--line);background:var(--soft)}
+.cact .opn,.cact .tk{background:var(--brand);border-color:var(--brand);color:#fff}
+.cact .opn.sure,.cact .dn.sure{background:#b7791f;border-color:#b7791f;color:#fff}
+.cact .del{color:var(--mut);margin-left:auto}
+.cact .del.sure{color:#fff;background:#c93a33;border-color:#c93a33}
+.empty{text-align:center;color:var(--mut);padding:28px 16px;border:2px dashed var(--line);border-radius:22px;margin:0}
+.alrt{background:var(--fmb);border:2px solid color-mix(in srgb,var(--fm) 50%,transparent);border-radius:22px;padding:12px 16px}
+.alrt h2{font-size:18px;margin:0 0 4px}
+.alrt p{margin:0}
+.alrt button.al{display:block;width:100%;text-align:left;border:0;border-top:1px solid color-mix(in srgb,var(--fm) 30%,transparent);background:none;min-height:44px;padding:8px 0;font-size:15px;line-height:1.4}
+.alrt button.al:first-of-type{border-top:0}
+.lrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lrow .go{flex:1;min-height:46px;font-size:16px}
+.log{margin-top:12px;border-top:1.5px dashed var(--line);padding-top:10px}
+.log h4{margin:0 0 4px;font-size:15px}
+.le{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:start;padding:6px 0;font-size:14px;border-top:1px solid var(--line)}
+.le:first-of-type{border-top:0}
+.le time{color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+.le img{max-width:min(200px,100%);border-radius:10px;display:block;margin-top:6px}
+.le .x{border:0;background:none;color:var(--mut);min-width:36px;min-height:36px;font-size:20px;line-height:1}
+.lform{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px;margin-top:10px;display:grid;gap:8px}
+.lform .in{min-height:46px;font-size:16px;background:var(--card)}
+.file{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:14px;cursor:pointer}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.fname{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
+.bal{display:grid;gap:10px}
+.brow{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.brow .top{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-weight:700}
+.brow .ok{color:var(--rd)}.brow .mid{color:light-dark(#8a5a00,#f2c46a)}.brow .bad{color:#d8433b}
+.brow label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.brow input{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px}
+.cal{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:6px 12px;margin-top:10px}
+.cev{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.cev:first-child{border-top:0}
+.cev span{flex:1 1 160px}
+.cev a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:700;text-decoration:none;white-space:nowrap}
+footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(safe-area-inset-bottom));text-align:center;color:var(--mut);font-size:14px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160%);background:#16261d;color:#fff;border-radius:14px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s ease;z-index:9;font-size:15px}
+#toast.show{transform:translate(-50%,0)}
+#toast button{border:0;background:var(--yel);color:#1a1a1a;font-weight:700;border-radius:10px;min-height:40px;padding:0 14px}
+#toast button:empty{display:none}
+.vhero{border-radius:28px;padding:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.15);border-bottom:6px solid var(--yel)}
+.h-kis{background:linear-gradient(160deg,#1f5a3d,#0f2e20)}
+.h-sia{background:linear-gradient(160deg,#2f6b33,#1b3a19);border-bottom-color:#a3d14a}
+.h-slo{background:linear-gradient(160deg,#b3621c,#3a2716)}
+.h-his{background:linear-gradient(160deg,#1e2a44,#111827)}
+.vtop{display:flex;gap:14px;align-items:center}
+.vill{flex:none;width:84px;height:66px;background:#fff;border-radius:18px;display:grid;place-items:center}
+.vill svg{width:72px;height:46px}
+.vhero h2{margin:0;font-size:clamp(26px,6vw,34px);line-height:1.05;font-weight:800;letter-spacing:-.02em;color:#fff}
+.vhero p{margin:4px 0 0;color:#d5e3da;font-size:15px}
+.vadd{display:block;width:100%;margin:16px 0 14px;min-height:48px;border:0;border-radius:14px;background:var(--yel);color:#1a1a1a;font-weight:800;font-size:16px;box-shadow:0 3px 0 #b48d14}
+.vst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vst div{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.15);border-radius:16px;padding:12px 14px}
+.vst span{display:block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#d7e6dc;line-height:1.3}
+.vst b{display:block;font-size:clamp(26px,6vw,32px);line-height:1.15;font-weight:800;margin-top:4px;white-space:nowrap}
+.vst .k-y span,.vst .k-y b{color:var(--yel)}
+.vst .k-b b{color:#8fd0ff}
+.arch{display:inline-block;background:rgba(242,194,48,.18);color:var(--yel);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;border-radius:8px;padding:3px 10px;margin-bottom:8px}
+.hst{margin-top:14px;background:rgba(255,255,255,.07);border-radius:16px;padding:14px 18px;text-align:right}
+.hst span{display:block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#c9d2e3}
+.hst b{font-size:32px;color:var(--yel);font-weight:800}
+.fpan .srch{margin:12px 0 0}
+.flt button.f-k{background:var(--rdb);border-color:light-dark(#9fdcb9,#2c6b48)}
+.flt button.f-s{background:light-dark(#eef7d3,#243112);border-color:light-dark(#cfe59a,#4a6320)}
+.flt button.f-l{background:light-dark(#fdf3cf,#3a3110);border-color:light-dark(#f0d675,#6b5a1c)}
+.flt button.f-a.on{background:#111827;border-color:#111827}
+.chd{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;margin-bottom:10px}
+.cbox{width:64px;height:56px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
+.cbox svg{width:54px;height:36px}
+.eyeb{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:light-dark(#1f6b42,#7fe0ad)}
+.eyeb.hy{color:light-dark(#9a4a10,#f2b97a)}
+.hist .eyeb{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--head)}
+.remain{background:#111a2e;color:#fff;border-radius:16px;padding:14px 16px;margin:4px 0 12px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.remain .l{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c9d2e3}
+.remain b{font-size:clamp(28px,7vw,34px);color:var(--yel);font-weight:800}
+.remain small{color:#9aa6bb;font-size:13px}
+.remain .ok{background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px;color:#4ade80;font-weight:800;font-size:14px;text-align:right}
+.remain .ok.no{color:#c9d2e3}
+.stp{display:inline-flex;align-items:center;gap:8px}
+.stp button{width:40px;height:40px;border-radius:10px;border:0;background:light-dark(#e6ebf2,#243140);font-weight:800;font-size:18px}
+.stp b{font-size:16px;white-space:nowrap}
+.grid dd.gd{color:var(--rd)}
+.grid dd.rd{color:light-dark(#c2410c,#fb923c)}
+.bstock{background:var(--opb);border:1px solid color-mix(in srgb,var(--op) 35%,transparent);border-radius:14px;padding:12px;margin:0 0 12px;font-size:14px}
+.bstock .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.zost{background:var(--op);color:#fff;font-weight:800;border-radius:10px;padding:8px 12px;font-size:15px}
+.bstock button{min-height:40px;border:2px solid var(--op);color:var(--op);background:var(--card);border-radius:10px;font-weight:800;padding:0 12px}
+.bar.g i{background:#5aa831!important}
+.bar.o i{background:#f59e0b!important}
+.cact{justify-content:flex-end}
+.adj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.bstock .adj{margin:10px 0 0}
+.adj button{min-height:46px;border-radius:12px;font-weight:800;font-size:15px;border:2px solid var(--brand);white-space:nowrap}
+.adj .m{background:var(--brand);color:#fff}
+.adj .p{background:var(--card);color:var(--brand)}
+.pk{display:inline-block;margin-left:6px;background:light-dark(#eef7d3,#243112);color:light-dark(#3f5110,#c7e086);border:1px solid light-dark(#cfe59a,#4a6320);border-radius:6px;padding:0 7px;letter-spacing:.03em}
+.cact .a-g{background:var(--brand);border-color:var(--brand);color:#fff}
+.cact .a-o{background:#f59e0b;border-color:#f59e0b;color:#1a1a1a}
+.cact .a-r{background:light-dark(#fdf0f1,#3a1518);border-color:light-dark(#f2c8cd,#6b2a31);color:light-dark(#b02a3a,#f19aa5)}
+.cact .a-gl{background:var(--rdb);border-color:light-dark(#9fdcb9,#2c6b48);color:light-dark(#1f6b42,#7fe0ad)}
+.cact .sure{background:#c93a33!important;border-color:#c93a33!important;color:#fff!important}
+.cact .a-g.sure{background:#b7791f!important;border-color:#b7791f!important}
+@media(max-width:560px){.hero.sv p{display:none}}
+@media(max-width:420px){.home{font-size:14px;padding:8px 10px}.tile svg.ill{width:124px;height:78px}}
+@media(prefers-reduced-motion:reduce){.bar i,#toast,.tile{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<header class="hero"><div class="hin">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="16" fill="#f2c230"/><path d="M14 41V25.5L28 15l14 10.5V41" fill="none" stroke="#173d2a" stroke-width="4" stroke-linejoin="round"/><path d="M22.5 41v-9h11v9M22.5 36h11" fill="none" stroke="#173d2a" stroke-width="3.6" stroke-linejoin="round"/><path d="M10 41.5h36" stroke="#173d2a" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="bt"><h1>AgroMagazyn</h1><p>Kiszonki • Siano • Słoma • Historia zapasów</p></div>
+    <a href="#start" class="home" id="homeBtn" hidden>← Strona główna</a>
+  </div>
+  <nav class="vnav" id="vnav" hidden><a href="#start" data-v="start">🏠 Pulpit</a><a href="#dodaj" data-v="dodaj">➕ Dodaj towary</a><a href="#kiszonki" data-v="kiszonki">⛰️ Magazyn kiszonki</a><a href="#siano" data-v="siano">🌾 Magazyn siana</a><a href="#sloma" data-v="sloma">🟨 Magazyn słomy</a><a href="#historia" data-v="historia">📜 Historia</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="view narrow" id="v-start">
+    <div class="panel center">
+      <span class="eye">Centrum gospodarstwa</span>
+      <h2>Twój magazyn pasz i ściółki</h2>
+      <p>Wybierz jedną z 5 sekcji poniżej, aby dodać nowe zapasy, sprawdzić stan kiszonki, siana i słomy lub przejrzeć historię.</p>
+      <div class="hb"><button type="button" class="b-g" id="csvBtn">📊 Eksport CSV</button><button type="button" class="b-y" id="demoBtn">🌾 Wczytaj demo</button><button type="button" class="b-r" id="clearBtn">🗑️ Wyczyść wszystko</button></div>
+    </div>
+    <section class="alrt" id="legacy" hidden><h2>📥 Wpisy z tego urządzenia</h2><p class="small" id="legTxt" style="margin:0 0 8px;color:inherit"></p><div class="lrow"><button type="button" class="go" id="legGo">Przenieś do mojej ewidencji</button><button type="button" class="ghost" id="legSkip" style="min-height:46px">Pomiń</button></div></section>
+    <section class="alrt" id="localNote" hidden><h2>📱 Dane są w tym telefonie</h2><p class="small" style="color:inherit">AgroMagazyn zapisuje wszystko w pamięci telefonu i działa bez internetu. Przy zmianie telefonu albo czyszczeniu danych przeglądarki wpisy przepadną, więc co jakiś czas pobierz kopię zapasową (na dole strony) i wczytaj ją na nowym telefonie.</p><button type="button" class="addm" id="hideNote">Rozumiem, ukryj</button></section>
+    <section class="alrt" id="aStartP" hidden><h2>⚠️ Do uwagi</h2><div id="aStart"></div></section>
+    <div class="tiles">
+      <a class="tile t-add" href="#dodaj"><div class="plus"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 6v28M6 20h28" stroke="#1d2430" stroke-width="6" stroke-linecap="round"/></svg></div><span class="tb">Nowy wpis</span><h3>1. Dodaj towary</h3><p>Dodaj pryzmę, baloty kiszonki oraz bele i kostki siana lub słomy z dziennym pobraniem.</p></a>
+      <a class="tile" href="#kiszonki"><span class="ill" data-ill="pryzma"></span><span class="tb pb-g" id="tKisB"></span><h3>2. Magazyn kiszonki</h3><p id="tKisP"></p></a>
+      <a class="tile" href="#siano"><span class="ill" data-ill="siano|Bele"></span><span class="tb pb-l" id="tSiaB"></span><h3>3. Magazyn siano</h3><p id="tSiaP"></p></a>
+      <a class="tile" href="#sloma"><span class="ill" data-ill="sloma|Duże kostki"></span><span class="tb pb-y" id="tSloB"></span><h3>4. Magazyn słoma</h3><p id="tSloP"></p></a>
+      <a class="tile t-his" href="#historia"><div class="hrow"><span class="chip2">Archiwum gospodarstwa</span><span class="tb pb-y" id="tHisB"></span></div><h3>5. Historia</h3><p>Wszystkie pryzmy oraz partie bel i kostek, które już się zakończyły, z podglądem ile było sztuk, ile dni się kisiło, kiedy przykryte lub zrobione oraz kiedy zakończone.</p><span class="ill" data-ill="scroll"></span></a>
+    </div>
+  </section>
+
+  <section class="view narrow" id="v-dodaj" hidden>
+    <div class="panel fp" id="formPanel">
+      <div class="fhead"><h2 id="fTitle">Dodaj towary do magazynu</h2><p>Wybierz rodzaj towaru z ilustracji poniżej i uzupełnij dane</p></div>
+      <div class="fbody">
+        <p class="step">Krok 1: wybierz rodzaj towaru</p>
+        <h4 class="gk">Kiszonki (pryzmy i baloty):</h4><div class="tgrid" id="tKis"></div>
+        <h4 class="gh">Siano i słoma (bele oraz kostki):</h4><div class="tgrid h6" id="tHay"></div>
+        <hr class="sep">
+        <form id="f" novalidate>
+          <h2 class="ft"><span class="mark"></span><span id="fSub">Krok 2: uzupełnij dane</span></h2>
+          <div class="fld"><label class="lab" for="fDate"><span><span id="dateLab">Data przykrycia</span> <span class="req">*</span></span></label><input class="in" type="date" id="fDate"></div>
+          <div class="fld" id="rowHname" hidden><label class="lab" for="fHname"><span>Nazwa partii <span class="opt">(opcjonalne)</span></span></label><input class="in" id="fHname" autocomplete="off" placeholder="np. Siano łąkowe (I pokos)"></div>
+          <div class="fld" id="rowPokos" hidden><div class="lab"><span>Który pokos <span class="opt">(opcjonalne)</span></span></div><div class="chips pokc" id="pokChips"></div><input type="hidden" id="fPokos"></div>
+          <div class="fld r2" id="countRow" hidden>
+            <div><label class="lab" for="fCount"><span>Liczba sztuk <span class="req">*</span></span></label><input class="in" type="number" inputmode="numeric" min="1" id="fCount" placeholder="np. 84"></div>
+            <div id="layWrap"><label class="lab" for="fLayers">Warstwy folii</label><input class="in" type="number" inputmode="numeric" min="1" max="20" id="fLayers" placeholder="np. 6"></div>
+          </div>
+          <div class="fld" id="rowPer" hidden><label class="lab" for="fPerDay"><span>Dzienne pobranie (szt./dzień) <span class="opt">(opcjonalne)</span></span></label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fPerDay" placeholder="np. 2"><p class="hint">Od dnia rozpoczęcia pobierania stan zmniejsza się sam. „−1 szt.” na karcie to pobranie dodatkowe.</p></div>
+          <div class="fld"><div class="lab"><label for="fOpen"><span id="openLab">Kiedy została otwarta</span> <span class="opt">(opcjonalne)</span></label></div><div class="orow"><input class="in" type="date" id="fOpen"><button type="button" id="clearOpen">Wyczyść</button></div><p class="hint" id="openHint"></p></div>
+          <div class="fld" id="rowStan" hidden><label class="lab" for="fStan">Faktyczny stan dziś (szt.) <span class="opt">(opcjonalne)</span></label><input class="in" type="number" inputmode="numeric" min="0" id="fStan"><p class="hint">Policz w magazynie i wpisz. Apka poprawi wyliczenie od dziś.</p></div>
+          <div id="kisPart">
+            <div class="fld"><label class="lab" for="fMat"><span><span id="matLab">Z czego ta pryzma</span> <span class="req">*</span></span></label><input class="in" id="fMat" autocomplete="off" placeholder="np. Kukurydza, Trawa / Sianokiszonka"><div class="chips" id="chips"></div>
+              <label class="chk" for="fInok"><input type="checkbox" id="fInok"> Użyto zakiszacza (inokulantu)</label></div>
+            <div class="fld"><label class="lab" for="fDays"><span>Ilość dni kiszenia (planowana) <span class="req">*</span></span><span class="pill" id="planPill"></span></label><input class="in" type="number" inputmode="numeric" min="1" max="365" id="fDays"><div class="pre" id="pre"></div><div class="tip" id="daysTip"></div>
+              <div class="fact"><div><b>Faktyczna ilość dni kiszenia od daty przykrycia</b><span id="factSub">Od daty przykrycia do dziś</span></div><output id="factOut">0 dni</output></div></div>
+            <div class="fld"><label class="lab" for="fSm"><span>Sucha masa przy zbiorze (%) <span class="opt">(opcjonalne)</span></span><span class="pill" id="smPill"></span></label><input class="in" type="number" inputmode="decimal" step="any" min="5" max="95" id="fSm" placeholder="np. 33"><div class="tip" id="smTip"></div>
+              <details class="more" id="mw" style="margin:8px 0 0"><summary>Test mikrofalowy</summary>
+                <div class="fld r2"><div><label class="sub" for="mwA">Przed suszeniem (g)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="mwA" placeholder="150"></div><div><label class="sub" for="mwB">Po suszeniu (g)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="mwB" placeholder="50"></div></div>
+                <p class="hint" id="mwOut" style="margin:-6px 0 10px"></p>
+                <button type="button" class="ghost" id="mwUse" style="min-height:44px;margin-bottom:12px">Wstaw wynik</button></details></div>
+          </div>
+          <div class="fld"><label class="lab" for="fNote"><span>Lokalizacja / Uwagi <span class="opt">(opcjonalne)</span></span></label><input class="in" id="fNote" autocomplete="off" placeholder="np. Stodoła, Wiata zachodnia, Silos nr 2"></div>
+          <details class="more" id="more"><summary id="moreSum">Zapas i skarmianie (opcjonalnie)</summary>
+            <div id="pzPart">
+              <div class="fld r3">
+                <div><label class="sub" for="fLen">Długość (m)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fLen" placeholder="np. 35"></div>
+                <div><label class="sub" for="fWid">Szerokość (m)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fWid" placeholder="np. 6"></div>
+                <div><label class="sub" for="fHei">Wysokość (m)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fHei" placeholder="np. 2,5"></div>
+              </div>
+              <div class="fld r2">
+                <div><label class="sub" for="fHerd">Stado (szt.)</label><input class="in" type="number" inputmode="numeric" min="0" id="fHerd" placeholder="np. 60"></div>
+                <div><label class="sub" for="fDose">Dawka (kg/szt./dzień)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fDose" placeholder="np. 25"></div>
+              </div>
+              <div class="fld r2">
+                <div><label class="sub" for="fDens">Gęstość (t/m³)</label><input class="in" type="number" inputmode="decimal" step="any" min="0.1" max="1.2" id="fDens"></div>
+                <div id="leftRow"><label class="sub" for="fLeft">Zmierzono: zostało (m)</label><input class="in" type="number" inputmode="decimal" step="any" min="0" id="fLeft"></div>
+              </div>
+              <p class="hint" style="margin:-6px 0 12px">Dobrze ubita kukurydza to ok. 0,65–0,7 t/m³. Pomiar pozostałej długości koryguje wyliczenie od dziś.</p>
+            </div>
+            <div id="blPart" class="fld"><label class="sub" for="fEvery">Obchód balotów co (dni)</label><input class="in" type="number" inputmode="numeric" min="1" id="fEvery"></div>
+          </details>
+          <p class="calc" id="calc"></p>
+          <p id="fErr" role="alert"></p>
+          <div class="act"><button class="go" type="submit" id="saveBtn">＋ Zapisz</button><button class="ghost" type="button" id="cancelEdit" hidden>Anuluj</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-kiszonki" hidden>
+    <div class="vhero h-kis narrow"><div class="vtop"><div class="vill"><span data-ill="pryzma"></span></div><div><h2>Magazyn kiszonki</h2><p>Depozyt pryzm oraz kiszonek w balotach</p></div></div>
+      <button type="button" class="vadd" data-add="pryzma">➕ Dodaj do tego magazynu</button><div class="vst" id="kSt"></div></div>
+    <section class="alrt narrow" id="aKisP" hidden><h2>⚠️ Do uwagi</h2><div id="aKis"></div></section>
+    <section class="panel narrow fpan"><div class="flt" id="flt"></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="in" id="q" type="search" placeholder="Szukaj w magazynie…" autocomplete="off" aria-label="Szukaj w magazynie kiszonki"></div></section>
+    <div class="list" id="lKis"></div>
+    <section class="panel narrow" id="bKisP" hidden><h2 class="ft">📊 Bilans do nowych zbiorów</h2><div class="bal" id="bKis"></div><p class="hint">Liczone z wymiarów i dawek pryzm oraz dziennego pobrania balotów, z 20% rezerwą.</p></section>
+  </section>
+
+  <section class="view" id="v-siano" hidden>
+    <div class="vhero h-sia narrow"><div class="vtop"><div class="vill"><span data-ill="siano|Bele"></span></div><div><h2>Magazyn siano</h2><p>Wszystkie posiadane bele siana, małe kostki i duże kostki siana</p></div></div>
+      <button type="button" class="vadd" data-add="siano|Bele">➕ Dodaj do tego magazynu</button><div class="vst" id="sSt"></div></div>
+    <section class="alrt narrow" id="aSiaP" hidden><h2>⚠️ Do uwagi</h2><div id="aSia"></div></section>
+    <section class="panel narrow fpan"><div class="flt" id="sFlt"></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="in" id="qS" type="search" placeholder="Szukaj w magazynie…" autocomplete="off" aria-label="Szukaj w magazynie siana"></div></section>
+    <div class="list" id="lSia"></div>
+    <section class="panel narrow" id="bSiaP" hidden><h2 class="ft">📊 Bilans do nowych zbiorów</h2><div class="bal" id="bSia"></div><p class="hint">Liczone z dziennego pobrania każdej partii, z 20% rezerwą.</p></section>
+  </section>
+
+  <section class="view" id="v-sloma" hidden>
+    <div class="vhero h-slo narrow"><div class="vtop"><div class="vill"><span data-ill="sloma|Bele"></span></div><div><h2>Magazyn słoma</h2><p>Wszystkie posiadane bele słomy, małe kostki i duże kostki słomy</p></div></div>
+      <button type="button" class="vadd" data-add="sloma|Bele">➕ Dodaj do tego magazynu</button><div class="vst" id="lSt"></div></div>
+    <section class="alrt narrow" id="aSloP" hidden><h2>⚠️ Do uwagi</h2><div id="aSlo"></div></section>
+    <section class="panel narrow fpan"><div class="flt" id="lFlt"></div><div class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="in" id="qL" type="search" placeholder="Szukaj w magazynie…" autocomplete="off" aria-label="Szukaj w magazynie słomy"></div></section>
+    <div class="list" id="lSlo"></div>
+    <section class="panel narrow" id="bSloP" hidden><h2 class="ft">📊 Bilans do nowych zbiorów</h2><div class="bal" id="bSlo"></div><p class="hint">Liczone z dziennego pobrania każdej partii, z 20% rezerwą.</p></section>
+  </section>
+
+  <section class="view" id="v-historia" hidden>
+    <div class="vhero h-his narrow"><span class="arch">Archiwum</span><h2>Historia zapasów</h2><p>Zakończone pryzmy oraz zużyte partie bel i kostek siana, słomy i kiszonki</p><div class="hst"><span>Zakończone pozycje</span><b id="hCnt">0</b></div></div>
+    <section class="panel narrow fpan"><div class="flt" id="hFlt"></div></section>
+    <div class="list" id="lHis"></div>
+  </section>
+</main>
+<footer><div class="lrow" style="justify-content:center;margin-bottom:10px"><button type="button" class="ghost" id="bkSave" style="min-height:44px">💾 Pobierz kopię zapasową</button><label class="file">📂 Wczytaj kopię<input type="file" accept=".json,application/json" id="bkLoad"></label></div>AgroMagazyn • <span id="sync">Wczytywanie…</span></footer>
+<div id="toast" role="status"><span id="toastTxt"></span><button type="button" id="toastBtn"></button></div>
+</template>
+<script>
+{
+const $=id=>document.getElementById(id);
+$('app').appendChild($('tpl').content.cloneNode(true));
+const DAY=864e5,UI='agromagazyn-ui',DR='agromagazyn-draft';
+const pad=n=>String(n).padStart(2,'0');
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const dnum=s=>{const p=s.split('-').map(Number);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/DAY)};
+const iso=n=>new Date(n*DAY).toISOString().slice(0,10);
+const pl=s=>s?s.split('-').reverse().join('.'):'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dni=n=>Math.abs(n)===1?'dzień':'dni';
+const plf=(n,a,b,c)=>n===1?a:(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?b:c;
+const fmt=n=>Number(n).toLocaleString('pl-PL',{maximumFractionDigits:1});
+const pos=v=>+v>0?+v:0;
+const get=(k,s)=>{try{return JSON.parse(s.getItem(k))}catch(e){return null}};
+const put=(k,v,s)=>{try{s.setItem(k,JSON.stringify(v))}catch(e){}};
+const LSs=(()=>{try{return localStorage}catch(e){return null}})(),SSs=(()=>{try{return sessionStorage}catch(e){return null}})();
+const lget=k=>LSs?get(k,LSs):null,lput=(k,v)=>LSs&&put(k,v,LSs),sget=k=>SSs?get(k,SSs):null,sput=(k,v)=>SSs&&put(k,v,SSs),sdel=k=>{if(SSs)try{SSs.removeItem(k)}catch(e){}};
+
+/* illustrations */
+const O='#1d2430';
+const svgPile=()=>`<svg class="ill" viewBox="0 0 160 100" aria-hidden="true"><path d="M18 84C16 54 30 38 56 34L128 24C142 23 148 32 148 46V66L60 92Z" fill="#33415a" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M18 84C16 58 28 44 48 42C58 54 60 76 60 92Z" fill="#7c9236" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><circle cx="33" cy="68" r="5" fill="#b4c75e"/><circle cx="46" cy="79" r="4" fill="#b4c75e"/><circle cx="44" cy="58" r="3.5" fill="#b4c75e"/>${[[76,35],[100,31],[124,27],[104,48]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="6" fill="${O}"/><ellipse cx="${x}" cy="${y}" rx="5.5" ry="2.8" fill="#4a5872"/>`).join('')}</svg>`;
+const svgRound=(f,s)=>`<svg class="ill" viewBox="0 0 160 100" aria-hidden="true"><path d="M60 16H116C138 16 146 32 146 50S138 84 116 84H60Z" fill="${s}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M96 18C108 30 108 70 96 82M118 18C129 32 129 68 118 82" fill="none" stroke="${O}" stroke-width="3" opacity=".5"/><ellipse cx="60" cy="50" rx="35" ry="34" fill="${f}" stroke="${O}" stroke-width="5"/><path d="M57 50a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0a15 15 0 0 1 30 0a18 18 0 0 1-36 0" fill="none" stroke="${O}" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>`;
+const svgWrap=()=>`<svg class="ill" viewBox="0 0 160 100" aria-hidden="true"><path d="M60 16H116C138 16 146 32 146 50S138 84 116 84H60Z" fill="#e8edf2" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M90 17C102 30 102 70 90 83M116 17C127 32 127 68 116 83M62 36H140M62 64H140" fill="none" stroke="#a9b4c0" stroke-width="3"/><ellipse cx="60" cy="50" rx="35" ry="34" fill="#f8fafc" stroke="${O}" stroke-width="5"/><path d="M36 38C48 30 70 30 82 40M34 58C46 68 72 68 84 58" fill="none" stroke="#c3ccd6" stroke-width="3"/></svg>`;
+const svgBox=(t,l,r,k)=>{const g=(x,y)=>`${80+(x-80)*k},${54+(y-54)*k}`;
+  return `<svg class="ill" viewBox="0 0 160 100" aria-hidden="true"><polygon points="${g(28,42)} ${g(92,22)} ${g(136,42)} ${g(72,62)}" fill="${t}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><polygon points="${g(28,42)} ${g(72,62)} ${g(72,88)} ${g(28,68)}" fill="${l}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><polygon points="${g(72,62)} ${g(136,42)} ${g(136,68)} ${g(72,88)}" fill="${r}" stroke="${O}" stroke-width="5" stroke-linejoin="round"/><path d="M${g(50,35)} L${g(94,55)} V${g(94,81).split(',')[1]} M${g(70,29)} L${g(114,49)} V${g(114,75).split(',')[1]}" fill="none" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/></svg>`};
+const svgScroll=()=>`<svg class="ill" viewBox="0 0 100 100" aria-hidden="true"><path d="M26 18H78V78C78 84 74 88 68 88H22" fill="#f6e3b4" stroke="#a8743c" stroke-width="3"/><path d="M26 18C18 18 16 30 26 30H34" fill="#e7c98a" stroke="#a8743c" stroke-width="3"/><path d="M22 88C14 88 14 76 22 76H70" fill="#e7c98a" stroke="#a8743c" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#a8743c"/><circle cx="22" cy="82" r="4" fill="#a8743c"/><path d="M40 34H68M40 42H70M40 50H64M40 58H70M40 66H60" stroke="#c9a06a" stroke-width="3" stroke-linecap="round"/></svg>`;
+const COL={siano:['#c9c46a','#aaa748','#8d8a35'],sloma:['#f2cf63','#e0b142','#c99a2e']};
+function ill(key){if(key==='pryzma')return svgPile();if(key==='baloty')return svgWrap();if(key==='scroll')return svgScroll();
+  const [k,f]=key.split('|'),c=COL[k]||COL.siano;return f==='Bele'?svgRound(c[0],c[1]):svgBox(c[0],c[1],c[2],f==='Małe kostki'?.72:1)}
+document.querySelectorAll('[data-ill]').forEach(e=>{e.outerHTML=ill(e.dataset.ill)});
+
+const MATS=[['🌽','Kukurydza','y'],['🌿','Trawa / Sianokiszonka','g'],['🍀','Lucerna','m'],['🥔','Wysłodki','s'],['🌾','GPS / Zboża','c'],['🌱','Mieszanka','g']];
+const FORMS=['Bele','Małe kostki','Duże kostki'];
+const KIND={pryzma:'Pryzma',baloty:'Baloty kiszonki',siano:'Siano',sloma:'Słoma'};
+const TYPES=[['pryzma','','Kiszonka w pryzmie'],['baloty','','Kiszonka w balotach'],['siano','Bele','Bela siana'],['siano','Małe kostki','Mała kostka siana'],['siano','Duże kostki','Duża kostka siana'],['sloma','Bele','Bela słomy'],['sloma','Małe kostki','Mała kostka słomy'],['sloma','Duże kostki','Duża kostka słomy']];
+const FLT=[['all','Wszystkie'],['pryzma','⛰️ Pryzmy'],['baloty','🛢️ Baloty kiszonki'],['ready','✅ Gotowe do otwarcia'],['ferm','⏳ Kiszą się'],['open','🐄 Otwarte']];
+const SFLT=[['all','Wszystkie'],['Bele','Bele'],['Małe kostki','Małe kostki'],['Duże kostki','Duże kostki']];
+const HFLT=[['all','Wszystkie','f-a'],['kiszonki','⛰️ Kiszonka','f-k'],['siano','🌿 Siano','f-s'],['sloma','🌾 Słoma','f-l']];
+const F={fDate:'date',fMat:'mat',fCount:'count',fLayers:'layers',fDays:'days',fOpen:'open',fNote:'note',fLen:'len',fWid:'wid',fHei:'hei',fDens:'dens',fHerd:'herd',fDose:'dose',fPerDay:'perDay',fEvery:'every',fLeft:'leftDraft',fSm:'sm',fStan:'stanDraft',fHname:'hname',fPokos:'pokos'};
+const POKOSY=['I','II','III','IV'];
+const TAGS=['🔥 Grzeje się','🍄 Pleśń','💧 Zawilgocone','🐦 Dziury w folii','🐭 Gryzonie','🩹 Załatane','🌡️ Pomiar temp.','👃 Pachnie dobrze','📝 Inne'];
+const VIEWS=['start','dodaj','kiszonki','siano','sloma','historia'];
+const KL='agk-local',KM='agk-mode';
+let state={rev:0,items:[],cfg:{h:{}}},mode=lget(KM)==='local'?'local':'loading';
+if(mode==='local'){const x=lget(KL);if(x&&Array.isArray(x.items))state=x}
+const ui=Object.assign({kind:'pryzma',forma:'Bele',filter:'all',hf:'all',sf:'all',lf:'all'},lget(UI)||{});
+let kind=ui.kind,forma=ui.forma,view='start',editId=null,q='',qS='',qL='',dl=null,assets=null,timer=null,sureA=null,sureId=null,clearSure=false,db=null,uid=null,ref=null,unsub=null,writing=false,again=false,dirty=false,cloudOK=false,offline=false,loadTimer=null,logOpen=null,logAll=null,logTag='',calOpen=null;
+const fixCfg=()=>{state.cfg=state.cfg||{};state.cfg.h=state.cfg.h||{}};fixCfg();
+
+const T=()=>dnum(todayISO());
+const starchy=m=>/kukurydz|gps|zbo|zbó/i.test(m||'');
+const winter=()=>[11,12,1,2,3].includes(new Date().getMonth()+1);
+const pr=it=>it.kind==='pryzma',isB=it=>it.kind==='baloty',hay=it=>it.kind==='siano'||it.kind==='sloma',kis=it=>!hay(it);
+const grp=it=>hay(it)?it.kind:'kiszonki';
+const lab=it=>(hay(it)?(it.mat&&it.mat!==it.forma?it.mat:`${KIND[it.kind]}: ${(it.forma||'').toLowerCase()}`):it.mat)+(it.pokos?` (${it.pokos} pokos)`:'');
+const title=it=>hay(it)?(it.mat||it.forma):it.mat;
+const eyebrow=it=>pr(it)?'Kiszonka w pryzmie':isB(it)?'Kiszonka w balotach':({'Bele':'Bela','Małe kostki':'Mała kostka','Duże kostki':'Duża kostka'}[it.forma]||it.forma)+' '+(it.kind==='siano'?'siana':'słomy');
+const illKey=it=>hay(it)?it.kind+'|'+(it.forma||'Bele'):it.kind;
+const info=it=>{if(hay(it))return {st:it.done?'done':it.open?'open':'ready'};
+  const t=T(),end=it.open?dnum(it.open):t,el=Math.max(0,end-dnum(it.date));
+  return {el,pct:Math.min(100,Math.round(el/it.days*100)),st:it.done?'done':it.open?'open':el>=it.days?'ready':'ferm',left:it.days-el,plan:iso(dnum(it.date)+it.days)}};
+function pile(it){const L=pos(it.len),W=pos(it.wid),H=pos(it.hei);if(!(L&&W&&H))return null;
+  const tpm=W*H*(pos(it.dens)||0.67),daily=pos(it.herd)*pos(it.dose)/1000,min=winter()?1:1.5;
+  let remM=L;if(it.open){const has=it.leftM!==''&&it.leftM!=null&&+it.leftM>=0,base=has?+it.leftM:L,bd=has&&it.leftAt?it.leftAt:it.open;remM=Math.max(0,base-(daily/tpm)*Math.max(0,T()-dnum(bd)))}
+  const remT=remM*tpm,posuw=daily?daily*7/tpm:null;
+  return {L,total:L*tpm,remM,remT,daily,posuw,min,slow:posuw!=null&&posuw<min,days:daily?Math.floor(remT/daily):null,pct:Math.round(remM/L*100)}}
+const autoTaken=(it,at)=>{const from=it.pdFrom||it.open;return from&&pos(it.perDay)?Math.floor(pos(it.perDay)*Math.max(0,(at??T())-dnum(from))):0};
+function bales(it){const c=pos(it.count),pd=pos(it.perDay),used=Math.max(0,Math.min(c,(Number(it.taken)||0)+autoTaken(it))),left=c-used,every=pos(it.every)||14,last=it.check||it.date,since=Math.max(0,T()-dnum(last));
+  return {c,left,pd,days:pd&&left?Math.floor(left/pd):null,every,last,since,due:isB(it)&&left>0&&since>=every,layers:pos(it.layers)||null,pct:c?Math.round(left/c*100):0}}
+function stTxt(it,i){if(it.done)return `✔️ Zakończone ${pl(it.done)}`;
+  const b=pr(it)?null:bales(it);
+  if(hay(it))return b.left<=0?'📦 Wszystko zużyte':it.open?`🔽 Pobierane od ${pl(it.open)}`:'📦 W magazynie';
+  if(b&&it.open&&b.left<=0)return '📦 Wszystkie zużyte';
+  return i.st==='ferm'?`⏳ W trakcie kiszenia (zostało ${i.left} ${dni(i.left)})`:i.st==='ready'?(pr(it)?'✅ Gotowa do otwarcia!':'✅ Gotowe do otwarcia!'):`🔓 ${pr(it)?'Otwarta':'Otwarte'} (${pl(it.open)})`}
+const exhausted=it=>pr(it)?(()=>{const s=pile(it);return !!(s&&it.open&&s.remM<=0)})():it.open&&bales(it).left<=0;
+
+const smRange=m=>starchy(m)?[30,35]:/traw|sian|lucern|koniczyn/i.test(m||'')?[50,60]:null;
+const catOf=m=>starchy(m)?'Kukurydza / GPS':/traw|sian|lucern|koniczyn|życic/i.test(m||'')?'Trawa i lucerna':/wysłod|wyslod/i.test(m||'')?'Wysłodki':(m||'').trim();
+function nextDate(mo,d){const y=new Date().getFullYear();let s=y+'-'+pad(mo)+'-'+pad(d);if(dnum(s)<=T())s=(y+1)+'-'+pad(mo)+'-'+pad(d);return s}
+const harvDef=key=>key.startsWith('siano|')?nextDate(6,1):key.startsWith('sloma|')?nextDate(8,1):key.startsWith('Kukurydza / GPS')?nextDate(9,20):key.startsWith('Trawa i lucerna')?nextDate(5,20):nextDate(10,1);
+const logs=it=>(it.log||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)||(b.k>a.k?1:-1));
+const actv=()=>state.items.filter(it=>!it.done);
+
+function logHtml(it){const L=logs(it),show=logAll===it.id?L:L.slice(0,3);let h='';
+  if(L.length)h+=`<div class="log"><h4>Dziennik (${L.length})</h4>`+show.map(e=>`<div class="le"><time>${pl(e.d)}</time><div><b>${esc(e.t)}</b>${e.n?' '+esc(e.n):''}${e.img?`<img src="/_blob/${encodeURIComponent(e.img)}" alt="Zdjęcie: ${esc(lab(it))}, ${pl(e.d)}" loading="lazy">`:''}</div>${it.done?'':`<button type="button" class="x" data-a="ldel" data-k="${esc(e.k)}" aria-label="Usuń wpis">×</button>`}</div>`).join('')+(L.length>3?`<button type="button" class="addm" data-a="lall">${logAll===it.id?'Zwiń':'Pokaż wszystkie ('+L.length+')'}</button>`:'')+'</div>';
+  if(logOpen===it.id)h+=`<div class="lform"><div class="chips" style="margin:0">${TAGS.map(t=>`<button type="button" class="chip${logTag===t?' on':''}" data-a="ltag" data-t="${t}">${t}</button>`).join('')}</div>
+    <input class="in ltxt" placeholder="Co zauważyłeś? np. ciepło 40 cm od ściany" autocomplete="off" aria-label="Notatka">
+    <div class="lrow">${assets?'<label class="file">📷 Zdjęcie<input type="file" accept="image/*" class="lfile"></label><span class="fname"></span>':''}</div>
+    <div class="lrow"><button type="button" class="go" data-a="lsave">Zapisz wpis</button><button type="button" class="ghost" data-a="lcancel" style="min-height:46px">Anuluj</button></div></div>`;
+  return h}
+
+const fq=(v,u)=>u==='szt.'?String(Math.ceil(v-1e-9)):fmt(v);
+function balance(g0){const g={};
+  actv().filter(it=>grp(it)===g0).forEach(it=>{let key,label,u;
+    if(hay(it)){key=it.kind+'|'+it.forma;label=lab(it);u='szt.'}else{const c=catOf(it.mat);u=pr(it)?'t':'szt.';key=c+'|'+u;label=c+(u==='szt.'?' (baloty)':'')}
+    const G=g[key]=g[key]||{label,u,key,stock:0,open:0,max:0,miss:0,n:0};G.n++;
+    if(pr(it)){const s=pile(it);if(!s){G.miss++;return}G.stock+=it.open?s.remT:s.total;if(it.open)G.open+=s.daily;G.max=Math.max(G.max,s.daily)}
+    else{const b=bales(it);G.stock+=b.left;if(it.open)G.open+=b.pd;G.max=Math.max(G.max,b.pd)}});
+  return Object.values(g).filter(G=>G.stock>0||G.miss<G.n).map(G=>{const daily=G.open||G.max,h=state.cfg.h[G.key]||harvDef(G.key),toH=Math.max(0,dnum(h)-T());
+    const days=daily?Math.floor(G.stock/daily):null,need=daily*toH,needR=need*1.2;
+    let cls='',head='Podaj dzienne zużycie, aby policzyć';
+    if(daily){if(G.stock>=needR){cls='ok';head=`✓ Starczy z rezerwą (+${fq(G.stock-needR,G.u)} ${G.u})`}
+      else if(G.stock>=need){cls='mid';head='Starczy, ale bez pełnej rezerwy 20%'}
+      else{cls='bad';head=`✗ Brakuje ok. ${fq(need-G.stock,G.u)} ${G.u}`}}
+    const line=daily?`Zapas ${fq(G.stock,G.u)} ${G.u} • zużycie ${fmt(daily)} ${G.u}/dzień • starczy do ${pl(iso(T()+days))}${cls==='bad'?`, ${toH-days} ${dni(toH-days)} przed zbiorami`:''} • potrzeba z rezerwą ${fq(needR,G.u)} ${G.u}`:`Zapas ${fq(G.stock,G.u)} ${G.u}`;
+    return `<div class="brow"><div class="top"><span>${esc(G.label)}</span><span class="${cls}">${head}</span></div><p class="small">${line}${G.miss?` • ${G.miss} bez wymiarów, nieliczone`:''}</p><label>Nowe zbiory: <input type="date" data-h="${esc(G.key)}" value="${esc(h)}"></label></div>`})}
+
+function alerts(g0){const out=[],A=actv().filter(it=>!g0||grp(it)===g0),next=A.find(it=>pr(it)&&info(it).st==='ready');
+  A.forEach(it=>{const L=logs(it),bad=L.find(e=>/Grzeje|Pleśń|Dziury|Zawilg|Gryzon/.test(e.t)),fix=L.find(e=>/Załatane/.test(e.t));
+    if(bad&&T()-dnum(bad.d)<=7&&!(fix&&fix.d>=bad.d))out.push([it.id,`${lab(it)}: ${bad.t.replace(/^\S+\s/,'').toLowerCase()} (${pl(bad.d)})${bad.n?', '+bad.n:''}.`])});
+  A.forEach(it=>{if(pr(it)){const s=pile(it);if(!s||!it.open)return;
+      if(s.slow&&s.remM>0)out.push([it.id,`${it.mat}: posuw ${fmt(s.posuw)} m/tydz., a ${winter()?'zimą':'latem'} trzeba min. ${fmt(s.min)} m. Ściana będzie się grzać.`]);
+      if(s.days!=null&&s.days<=14)out.push([it.id,`${it.mat}: paszy na ok. ${s.days} ${dni(s.days)}.${next&&next.id!==it.id?' Gotowa do otwarcia: '+next.mat+'.':''}`]);}
+    else{const b=bales(it);if(b.due)out.push([it.id,`${it.mat}: obchód balotów, ostatni ${b.since} ${dni(b.since)} temu.`]);
+      if(it.open&&b.days!=null&&b.days<=14)out.push([it.id,`${lab(it)}: zostało ${b.left} szt., na ok. ${b.days} ${dni(b.days)}.`]);}});
+  return out}
+const alertHtml=al=>al.map(a=>`<button type="button" class="al" data-go="${esc(a[0])}">${esc(a[1])}</button>`).join('');
+
+function events(it){const t=T(),ev=[],note=it.note?' '+it.note+'.':'';
+  if(kis(it)){const i=info(it);if(!it.open&&dnum(i.plan)>=t)ev.push([i.plan,(pr(it)?'Otwarcie pryzmy: ':'Otwarcie balotów: ')+it.mat,`Przykryta ${pl(it.date)}, ${it.days} dni kiszenia${it.inok?', z zakiszaczem':''}.${note}`])}
+  if(pr(it)){const s=pile(it);if(s&&it.open&&s.days!=null&&s.days>14)ev.push([iso(t+s.days-14),'Paszy na 14 dni: '+it.mat,`Pryzma skończy się ok. ${pl(iso(t+s.days))}. Przygotuj następną.${note}`])}
+  else{const b=bales(it);if(isB(it)&&b.left>0)ev.push([iso(Math.max(t,dnum(b.last)+b.every)),'Obchód balotów: '+it.mat,`Sprawdź folię: dziury po ptakach i gryzoniach, zaklej taśmą. Zostało ${b.left} szt.${note}`]);
+    if(it.open&&b.days!=null&&b.days>14)ev.push([iso(t+b.days-14),'Zapas na 14 dni: '+lab(it),`Zostanie ok. ${Math.ceil(b.pd*14)} szt.${note}`])}
+  return ev.sort((a,b)=>a[0].localeCompare(b[0]))}
+function calHtml(it){const ev=events(it);if(!ev.length)return '<div class="cal"><p class="small" style="margin:6px 0">Brak nadchodzących terminów dla tej pozycji.</p></div>';
+  return '<div class="cal">'+ev.map(([d,ti,de])=>{const e=iso(dnum(d)+1),D=de+' (AgroMagazyn)';
+    const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(ti)+'&dates='+d.replace(/-/g,'')+'/'+e.replace(/-/g,'')+'&details='+encodeURIComponent(D);
+    const o='https://outlook.live.com/calendar/0/action/compose?allday=true&startdt='+d+'&enddt='+e+'&subject='+encodeURIComponent(ti)+'&body='+encodeURIComponent(D);
+    return `<div class="cev"><span><b>${pl(d)}</b> ${esc(ti)}</span><a href="${esc(g)}" target="_blank" rel="noopener">Google</a><a href="${esc(o)}" target="_blank" rel="noopener">Outlook</a></div>`}).join('')+'</div>'}
+function smBadge(it){if(it.sm===''||it.sm==null)return '';const r=smRange(it.mat),sm=+it.sm,ok=!r||(sm>=r[0]&&sm<=r[1]);
+  return `<span class="b${ok?'':' ferm'}" title="${r?'Zalecane '+r[0]+'–'+r[1]+'%':''}">💧 SM ${fmt(sm)}%${ok?'':' ⚠️'}</span>`}
+
+function stockHtml(it){
+  if(pr(it)){const s=pile(it);if(!s)return '<button type="button" class="addm" data-a="edit" data-more="1">📏 Dodaj wymiary i stado, aby policzyć zapas</button>';
+    const head=it.open?`Zapas: zostało ok. ${fmt(s.remT)} t (${fmt(s.remM)} m)`:`Zapas: ok. ${fmt(s.total)} t (${fmt(s.L)} m)`;
+    const right=s.days!=null?(it.open?`na ${s.days} ${dni(s.days)}`:`${s.days} ${dni(s.days)}`):'';
+    const line=s.daily?`${esc(it.herd)} szt. × ${esc(it.dose)} kg = ${fmt(s.daily)} t/dzień • posuw ${fmt(s.posuw)} m/tydz.`+(s.days!=null?(it.open?` • starczy do ${pl(iso(T()+s.days))}`:' od otwarcia'):''):'Podaj stado i dawkę, aby policzyć, na ile starczy.';
+    const warn=s.slow?`<div class="warn">⚠️ Posuw ${fmt(s.posuw)} m/tydz. to za mało: ${winter()?'zimą':'latem'} min. ${fmt(s.min)} m, inaczej ściana się grzeje i psuje.${it.open?'':' Przy tym stadzie pryzma jest za szeroka lub za wysoka.'}</div>`:'';
+    return `<div class="stock"><div class="prog"><span>${head}</span><b>${right}</b></div>${it.open?`<div class="bar sbar"><i style="width:${s.pct}%"></i></div>`:''}<p class="small">${line}</p>${warn}</div>`}
+  const b=bales(it);
+  const per=b.pd?`Pobranie ${fmt(b.pd)} szt./dzień${it.open?' (odejmowane samo)':', liczone od rozpoczęcia pobierania'}`:'Ustaw dzienne pobranie, aby liczyć zapas';
+  return `<div class="stock"><div class="prog"><span>Stan: zostało ${b.left} z ${b.c} szt.</span><b>${b.days!=null?'na '+b.days+' '+dni(b.days):''}</b></div><div class="bar sbar"><i style="width:${b.pct}%"></i></div>
+    <p class="small">${per}${b.days!=null&&it.open?` • starczy do ${pl(iso(T()+b.days))}`:''}${isB(it)?` • folia: ${b.layers?b.layers+' warstw':'nie podano'} • obchód: ${pl(b.last)} (${b.since?b.since+' '+dni(b.since)+' temu':'dziś'})`:''}</p>
+    ${isB(it)&&b.layers&&b.layers<6?`<div class="warn">⚠️ ${b.layers} warstwy folii: przy mniej niż 6 straty i pleśń rosną wyraźnie. Sprawdzaj te baloty częściej.</div>`:''}
+    ${b.due?'<div class="warn">🔍 Czas na obchód: sprawdź dziury po ptakach i gryzoniach, zaklej taśmą.</div>':''}</div>`}
+
+function chd(it){return `<div class="chd"><div class="cbox">${ill(illKey(it))}</div><div><div class="eyeb${hay(it)?' hy':''}">${eyebrow(it)}${it.pokos?`<span class="pk">${esc(it.pokos)} pokos</span>`:''}</div><h3>${esc(title(it))}</h3>${it.note?`<p class="note">📍 ${esc(it.note)}</p>`:''}</div></div>`}
+const adjBtns=()=>`<div class="adj">${[-5,-1,1,5].map(d=>`<button type="button" data-a="adj" data-d="${d}" class="${d<0?'m':'p'}" aria-label="${d<0?'Pobierz':'Dodaj'} ${Math.abs(d)} szt.">${d<0?'−':'+'}${Math.abs(d)} szt.</button>`).join('')}</div>`;
+function balotyStock(it,b){return `<div class="bstock"><b>Zapas balotów kiszonki:</b> <span class="small" style="margin:0">Start: ${b.c} szt. • Pobieranie: ${b.pd?fmt(b.pd)+' szt./dzień':'nie ustalono'}</span>
+  <div class="row"><span class="zost">Zostało: ${b.left} szt.</span>${b.days!=null&&it.open?`<span class="small" style="margin:0">starczy na ~${b.days} ${dni(b.days)}</span>`:''}</div>${adjBtns()}
+  <p class="small">Folia: ${b.layers?b.layers+' warstw':'nie podano'} • obchód: ${pl(b.last)} (${b.since?b.since+' '+dni(b.since)+' temu':'dziś'})</p>
+  ${b.layers&&b.layers<6?`<div class="warn">⚠️ ${b.layers} warstwy folii: przy mniej niż 6 straty i pleśń rosną wyraźnie. Sprawdzaj te baloty częściej.</div>`:''}
+  ${b.due?'<div class="warn">🔍 Czas na obchód: sprawdź dziury po ptakach i gryzoniach, zaklej taśmą.</div>':''}</div>`}
+function cardHtml(it){const i=info(it),b=pr(it)?null:bales(it),S=a=>sureA===a&&sureId===it.id;let body='';
+  if(kis(it)){const fd=Math.max(0,(it.open?dnum(it.open):T())-dnum(it.date));
+    body=`<div class="bdg"><span class="b ${i.st}">${stTxt(it,i)}</span>${it.inok?'<span class="b">🧪 zakiszacz</span>':''}${smBadge(it)}${it.demo?'<span class="b demo">przykład</span>':''}</div>
+    <dl class="grid"><div><dt>Data przykrycia</dt><dd>${pl(it.date)}</dd></div><div><dt>Plan otwarcia (${esc(it.days)} dni)</dt><dd>${pl(i.plan)}</dd></div>
+    <div><dt>Kiedy otwarta</dt><dd class="${it.open?'':'no'}">${it.open?pl(it.open):'Jeszcze zamknięta'}</dd></div><div><dt>Faktyczne dni kiszenia</dt><dd class="gd">${fd} ${dni(fd)}</dd></div></dl>
+    ${isB(it)?balotyStock(it,b):''}
+    <div class="prog"><span>Fermentacja: ${i.el} / ${esc(it.days)} dni</span><b>${i.pct}%</b></div><div class="bar"><i style="width:${i.pct}%"></i></div>
+    ${pr(it)?stockHtml(it):''}`}
+  else body=`${it.demo?'<div class="bdg"><span class="b demo">przykład</span></div>':''}
+    <div class="remain"><div><span class="l">Pozostało w zapasie</span><b>${b.left} szt.</b> <small>/ z ${b.c} szt.</small></div><div class="ok${b.days!=null&&b.left>0?'':' no'}">${b.left<=0?'Wszystko zużyte':b.days!=null?`Starczy na ~${b.days} ${dni(b.days)}`:'Nie pobierane codziennie'}</div></div>${adjBtns()}
+    <dl class="grid"><div><dt>Data sprasowania</dt><dd>${pl(it.date)}</dd></div><div><dt>Pobieranie dzienne</dt><dd><span class="stp"><button type="button" data-a="pd-" aria-label="Mniej o pół sztuki">−</button><b>${fmt(b.pd)} szt./d</b><button type="button" data-a="pd+" aria-label="Więcej o pół sztuki">+</button></span></dd></div></dl>
+    <div class="prog"><span>Poziom zapasu</span><b>${b.pct}%</b></div><div class="bar ${it.kind==='siano'?'g':'o'}"><i style="width:${b.pct}%"></i></div>
+    ${it.open&&b.pd?`<p class="small">Pobierane od ${pl(it.pdFrom||it.open)}, ubywa ${fmt(b.pd)} szt. dziennie${b.days!=null?`, starczy do ${pl(iso(T()+b.days))}`:''}.</p>`:''}`;
+  const acts=[];
+  if(!it.open&&kis(it))acts.push(`<button type="button" class="a-g${S('open')?' sure':''}" data-a="open">${S('open')?`Za wcześnie o ${i.left} ${dni(i.left)}. Otworzyć?`:'🔓 Otwórz dzisiaj'}</button>`);
+  if(isB(it)&&b.left>0)acts.push('<button type="button" data-a="check">✓ Obchód dziś</button>');
+  acts.push(`<button type="button" class="a-o${S('done')?' sure':''}" data-a="done">${S('done')?'Na pewno zakończyć?':'📜 Zakończ / Historia'}</button>`);
+  if(logOpen!==it.id)acts.push('<button type="button" data-a="lopen">📝 Wpis</button>');
+  acts.push(`<button type="button" data-a="cal">${calOpen===it.id?'📅 Zwiń':'📅 Przypomnij'}</button>`,'<button type="button" data-a="edit">✏️ Edytuj</button>',`<button type="button" class="a-r${S('del')?' sure':''}" data-a="del">${S('del')?'Na pewno usunąć?':'🗑️ Usuń'}</button>`);
+  return `<article class="card ${kis(it)?i.st:''}${editId===it.id?' hl':''}" data-id="${esc(it.id)}">${chd(it)}${body}${logHtml(it)}<div class="cact">${acts.join('')}</div>${calOpen===it.id?calHtml(it):''}</article>`}
+function histHtml(it){const S=a=>sureA===a&&sureId===it.id;let was;
+  if(pr(it)){const s=pile(it);was=s?`ok. ${fmt(s.total)} t (1 pryzma)`:'1 pryzma (całość)'}else was=`${esc(it.count)} szt.`;
+  const kd=kis(it)?Math.max(0,dnum(it.open||it.done)-dnum(it.date)):0,pb=hay(it)&&it.open?Math.max(0,dnum(it.done)-dnum(it.open)):null;
+  return `<article class="card hist" data-id="${esc(it.id)}">${chd(it)}${it.demo?'<div class="bdg"><span class="b demo">przykład</span></div>':''}
+    <dl class="grid"><div><dt>Ile było sztuk</dt><dd>${was}</dd></div><div><dt>Ile się kisiło</dt>${kis(it)?`<dd class="gd" style="white-space:normal">${kd} ${dni(kd)} (plan: ${esc(it.days)} dni)</dd>`:'<dd class="no" style="white-space:normal">Nie dotyczy (pasza / ściółka sucha)</dd>'}</div>
+    <div><dt>Kiedy ${kis(it)?'przykryte':'zrobione'}</dt><dd>${pl(it.date)}</dd></div><div><dt>Kiedy zakończone</dt><dd class="rd">${pl(it.done)}</dd></div></dl>
+    ${pb!=null?`<p class="small">Pobierane przez ${pb} ${dni(pb)}.</p>`:''}
+    ${logHtml(it)}<div class="cact"><button type="button" class="a-gl" data-a="undone">↩ Przywróć do magazynu</button><button type="button" class="a-r${S('del')?' sure':''}" data-a="del">${S('del')?'Na pewno usunąć?':'🗑️ Usuń trwale'}</button></div></article>`}
+
+const loadingP='<p class="empty">Wczytuję Twoją ewidencję…</p>';
+function render(){
+  const A=actv(),K=A.filter(kis),Sa=A.filter(it=>it.kind==='siano'),Sl=A.filter(it=>it.kind==='sloma'),H=state.items.filter(it=>it.done);
+  const sumB=L=>L.reduce((a,it)=>a+bales(it).left,0);
+  const nP=K.filter(pr).length,KB=K.filter(isB);
+  $('tKisB').textContent=`${K.length} ${plf(K.length,'aktywna','aktywne','aktywnych')}`;
+  $('tKisP').textContent=K.length?`Pryzmy: ${nP} • Baloty kiszonki: ${sumB(KB)} szt. w zapasie.`:'Brak kiszonek. Dodaj pryzmę albo baloty.';
+  const formTxt=(L,word)=>{const f=new Set(L.map(x=>x.forma)),b=f.has('Bele'),m=f.has('Małe kostki'),d=f.has('Duże kostki');
+    const k=m&&d?'małe i duże kostki':m?'małe kostki':d?'duże kostki':'';return (b&&k?(k.includes(' i ')?'bele, '+k:'bele i '+k):b?'bele':k)+' '+word};
+  const hayTile=(L,b,p,word)=>{$(b).textContent=`${sumB(L)} szt.`;$(p).textContent=L.length?`${L.length} ${plf(L.length,'partia','partie','partii')} (${formTxt(L,word)}) w magazynie.`:'Brak partii. Dodaj pierwszą.'};
+  hayTile(Sa,'tSiaB','tSiaP','siana');hayTile(Sl,'tSloB','tSloP','słomy');
+  $('tHisB').textContent=`${H.length} ${plf(H.length,'zakończona','zakończone','zakończonych')}`;
+  const al0=alerts(null);$('aStartP').hidden=!al0.length;$('aStart').innerHTML=alertHtml(al0);
+  [['kiszonki','aKis','bKis'],['siano','aSia','bSia'],['sloma','aSlo','bSlo']].forEach(([g,a,b])=>{const al=alerts(g),bl=balance(g);
+    $(a+'P').hidden=!al.length;$(a).innerHTML=alertHtml(al);$(b+'P').hidden=!bl.length;$(b).innerHTML=bl.join('')});
+  const st=L=>L.map(x=>`<div class="${x[2]||''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+  const cnt=s=>K.filter(it=>info(it).st===s).length;
+  $('kSt').innerHTML=st([['Gotowe do otwarcia',cnt('ready')],['Kiszą się',cnt('ferm'),'k-y'],['Otwarte',cnt('open'),'k-b'],['Baloty w zapasie',sumB(KB)+' szt.']]);
+  const hst=L=>st([['Razem w zapasie',sumB(L)+' szt.','k-y'],['Bele okrągłe',sumB(L.filter(x=>x.forma==='Bele'))+' szt.'],['Małe kostki',sumB(L.filter(x=>x.forma==='Małe kostki'))+' szt.'],['Duże kostki',sumB(L.filter(x=>x.forma==='Duże kostki'))+' szt.']]);
+  $('sSt').innerHTML=hst(Sa);$('lSt').innerHTML=hst(Sl);$('hCnt').textContent=H.length;
+  const chips=(L,key,cls)=>L.map(f=>`<button type="button" data-fk="${key}" data-fv="${f[0]}" class="${(f[2]||'')+(ui[key]===f[0]?' on':'')}">${f[1]}</button>`).join('');
+  $('flt').innerHTML=chips(FLT,'filter');$('sFlt').innerHTML=chips(SFLT,'sf');$('lFlt').innerHTML=chips(SFLT,'lf');$('hFlt').innerHTML=chips(HFLT,'hf');
+  const byDate=(a,b)=>(pr(a)===pr(b)?0:pr(a)?-1:1)||a.date.localeCompare(b.date),has=(it,qq)=>!qq||(title(it)+' '+(it.note||'')+' '+eyebrow(it)+(it.pokos?' '+it.pokos+' pokos':'')).toLowerCase().includes(qq);
+  const f=ui.filter,vis=K.filter(it=>(f==='all'||f===it.kind||f===info(it).st)&&has(it,q.trim().toLowerCase())).sort(byDate);
+  const emptyK=K.length?'Brak wpisów pasujących do wyszukiwania lub filtra.':'Nie masz jeszcze kiszonek w magazynie.<br><button type="button" class="addm" data-add="pryzma">Dodaj pryzmę albo baloty</button> · <button type="button" class="addm" data-demo="1">zobacz przykłady</button>';
+  $('lKis').innerHTML=mode==='loading'?loadingP:vis.length?vis.map(cardHtml).join(''):`<p class="empty">${emptyK}</p>`;
+  const hayList=(L,id,fk,qq,word,addk)=>{const V=L.filter(it=>(ui[fk]==='all'||it.forma===ui[fk])&&has(it,qq.trim().toLowerCase())).sort(byDate);
+    $(id).innerHTML=mode==='loading'?loadingP:V.length?V.map(cardHtml).join(''):`<p class="empty">${L.length?'Brak partii pasujących do wyszukiwania lub filtra.':`Brak ${word} w magazynie.<br><button type="button" class="addm" data-add="${addk}">Dodaj bele albo kostki</button>`}</p>`};
+  hayList(Sa,'lSia','sf',qS,'siana','siano|Bele');hayList(Sl,'lSlo','lf',qL,'słomy','sloma|Bele');
+  const HV=H.filter(it=>ui.hf==='all'||grp(it)===ui.hf).sort((a,b)=>b.done.localeCompare(a.done));
+  $('lHis').innerHTML=mode==='loading'?loadingP:HV.length?HV.map(histHtml).join(''):'<p class="empty">Nic jeszcze nie zakończyłeś. Gdy pryzma albo partia się skończy, kliknij na niej „Zakończ / Historia”, a trafi tutaj.</p>';
+  const lg=legacySrc(),ln=lg.reduce((a,b)=>a+b[1].length,0);$('legacy').hidden=!ln||mode==='loading';if(ln)$('legTxt').textContent=`Na tym urządzeniu są wpisy z wcześniejszej wersji apki (${ln}), których nie ma w Twojej ewidencji.`;
+  $('clearBtn').textContent=clearSure?'Na pewno wyczyścić wszystko?':'🗑️ Wyczyść wszystko';$('clearBtn').classList.toggle('sure',clearSure);
+  syncTxt();
+}
+function syncTxt(){const s=$('sync');$('localNote').hidden=mode!=='local'||!!lget('agm-note-ok');
+  if(mode==='loading'){s.textContent='Łączenie z Twoim kontem…';return}
+  if(mode==='cloud'){s.textContent=offline?'Brak połączenia z kontem. Zmiany wyślę, gdy wróci sieć.':(writing||timer)?'Zapisywanie…':'Magazyn zapisany na Twoim koncie Claude. Widzisz go tylko Ty, na każdym urządzeniu.';return}
+  s.textContent='Dane zapisane w pamięci tego telefonu. Rób kopię zapasową.';}
+function toast(msg,btn,fn){$('toastTxt').textContent=msg;const b=$('toastBtn');b.textContent=btn||'';b.onclick=fn||null;
+  const t=$('toast');t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),btn?5500:4000)}
+
+/* storage */
+function save(){if(mode==='cloud'){lput('agk-cloud-'+uid,state);clearTimeout(timer);timer=setTimeout(()=>{timer=null;write()},800)}else if(mode==='local')lput(KL,state);syncTxt()}
+function commit(msg,btn,fn){state.rev=Date.now();dirty=true;save();render();if(msg)toast(msg,btn,fn)}
+function write(){if(!ref||mode!=='cloud')return;if(writing){again=true;return}
+  const body=JSON.parse(JSON.stringify(state)),size=JSON.stringify(body).length;
+  if(size>250000){toast('Magazyn jest za duży do zapisu. Usuń stare pozycje z historii albo wpisy z dziennika.');return}
+  if(size>200000)toast('Magazyn zbliża się do limitu miejsca. Usuń stare pozycje z historii.');
+  writing=true;syncTxt();
+  ref.set(body).then(()=>{writing=false;offline=false;dirty=false;if(again){again=false;write()}syncTxt()},e=>{writing=false;const c=e&&e.code;
+    if(c==='unavailable'||c==='resource_exhausted'){offline=true;setTimeout(write,4000)}
+    else if(c==='quota_exceeded')toast('Brak miejsca na koncie. Usuń stare pozycje.');
+    else goLocal('Nie możesz zapisywać na koncie w tej apce, więc zapisuję na tym urządzeniu.');
+    syncTxt()})}
+function goLocal(msg){mode='local';lput(KM,'local');if(unsub){unsub();unsub=null}clearTimeout(loadTimer);
+  if(dirty||state.items.length)lput(KL,state);else{const x=lget(KL);if(x&&Array.isArray(x.items))state=x}
+  fixCfg();if(msg)toast(msg);render()}
+async function boot(){
+  if(!(window.claude&&window.claude.use))return goLocal();
+  let d=null,u=null,id=null;
+  try{[d,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);id=u?await u.id():null}catch(e){}
+  if(!d||!id)return goLocal();
+  db=d;uid=id;ref=db.collection('data/users/'+uid).doc('farm');
+  mode='cloud';lput(KM,'cloud');
+  const cache=lget('agk-cloud-'+uid);if(!dirty&&cache&&Array.isArray(cache.items)){state=cache;fixCfg()}
+  render();
+  loadTimer=setTimeout(()=>{if(!cloudOK){offline=true;syncTxt()}},10000);
+  unsub=ref.onSnapshot(snap=>{const fresh=!snap.metadata.fromCache;
+    if(fresh){cloudOK=true;offline=false;clearTimeout(loadTimer)}
+    if(snap.exists){const r=snap.data();if(r&&Array.isArray(r.items)&&(r.rev||0)>(state.rev||0)&&!dirty){state=JSON.parse(JSON.stringify(r));fixCfg();lput('agk-cloud-'+uid,state);render()}}
+    else if(fresh&&!dirty&&!state.items.length)render();
+    if(fresh&&dirty&&!writing&&!timer)timer=setTimeout(()=>{timer=null;write()},300);
+    syncTxt()},()=>{offline=true;syncTxt()});
+}
+function legacySrc(){const out=[],v1=lget('agrokiszonka-v1');
+  if(v1&&Array.isArray(v1.items)&&!lget('agk-v1-done')){const it=v1.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-v1-done',it])}
+  if(mode==='cloud'){const lc=lget(KL);if(lc&&Array.isArray(lc.items)&&!lget('agk-local-done-'+uid)){const it=lc.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-local-done-'+uid,it])}}
+  return out}
+const KEYS=['id','kind','mat','forma','pdFrom','pokos','date','days','open','done','note','count','inok','len','wid','hei','dens','herd','dose','leftM','leftAt','layers','perDay','taken','every','check','sm','demo'];
+const isD=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+function clean(x){if(!x||typeof x!=='object'||!KIND[x.kind]||!isD(x.date))return null;
+  const h=x.kind==='siano'||x.kind==='sloma';
+  if(h?!FORMS.includes(x.forma)||!(+x.count>0):!(+x.days>0)||typeof x.mat!=='string')return null;
+  const o={};KEYS.forEach(k=>{if(x[k]!==undefined&&x[k]!==null&&typeof x[k]!=='object'&&typeof x[k]!=='function')o[k]=x[k]});
+  if(typeof o.id!=='string'||!o.id)o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  if(h&&(typeof o.mat!=='string'||!o.mat.trim()))o.mat=o.forma;
+  if(o.pokos&&!['I','II','III','IV'].includes(o.pokos))o.pokos='';
+  ['open','done','check','leftAt','pdFrom'].forEach(k=>{if(o[k]&&!isD(o[k]))o[k]=''});
+  o.log=Array.isArray(x.log)?x.log.filter(e=>e&&isD(e.d)&&typeof e.t==='string').map(e=>{const r={k:String(e.k||Math.random().toString(36).slice(2)),d:e.d,t:e.t,n:typeof e.n==='string'?e.n:''};if(typeof e.img==='string')r.img=e.img;return r}):[];
+  return o}
+function mergeIn(list){let n=0;list.forEach(x=>{const o=clean(x);if(!o)return;const j=state.items.findIndex(y=>y.id===o.id);if(j>=0)state.items[j]=o;else state.items.push(o);n++});return n}
+
+/* routing */
+function route(){const v=(location.hash||'').slice(1);view=VIEWS.includes(v)?v:'start';
+  VIEWS.forEach(x=>{$('v-'+x).hidden=x!==view});
+  $('vnav').hidden=$('homeBtn').hidden=view==='start';document.querySelector('.hero').classList.toggle('sv',view!=='start');
+  document.querySelectorAll('#vnav a').forEach(a=>{const on=a.dataset.v===view;a.classList.toggle('on',on);if(on&&a.scrollIntoView)try{a.scrollIntoView({block:'nearest',inline:'center'})}catch(e){}});
+  scrollTo(0,0)}
+const go=v=>{if(location.hash==='#'+v)route();else location.hash=v};
+window.addEventListener('hashchange',route);
+
+/* form */
+function readForm(){const v={};for(const id in F)v[F[id]]=$(id).value;v.inok=$('fInok').checked;v.forma=forma;return v}
+function typeGrid(){const card=t=>{const on=kind===t[0]&&(!t[1]||forma===t[1]);return `<button type="button" class="ty${on?' on':''}" data-k="${t[0]}" data-fo="${t[1]}" aria-pressed="${on}">${ill(t[1]?t[0]+'|'+t[1]:t[0])}<span>${t[2]}</span></button>`};
+  $('tKis').innerHTML=TYPES.slice(0,2).map(card).join('');$('tHay').innerHTML=TYPES.slice(2).map(card).join('')}
+function setKind(k,fo){kind=k;if(fo)forma=fo;ui.kind=k;ui.forma=forma;lput(UI,ui);
+  const p=k==='pryzma',bl=k==='baloty',h=k==='siano'||k==='sloma',hw=k==='siano'?'siana':'słomy';
+  typeGrid();
+  $('fTitle').textContent=editId?'Edytuj towar w magazynie':'Dodaj towary do magazynu';
+  $('fSub').textContent=(editId?'Edytujesz: ':'Krok 2: ')+(p?'kiszonka w pryzmie':bl?'kiszonka w balotach':`${forma.toLowerCase()} ${hw}`);
+  $('dateLab').textContent=p?'Data przykrycia':bl?'Data owinięcia':'Data sprasowania';
+  $('kisPart').hidden=h;$('rowHname').hidden=!h;$('rowPokos').hidden=!(bl||k==='siano');$('countRow').hidden=p;$('layWrap').hidden=!bl;$('rowPer').hidden=p;
+  $('matLab').textContent=p?'Z czego ta pryzma':'Z czego te baloty';
+  $('openLab').textContent=p?'Kiedy została otwarta':bl?'Kiedy otwarte':'Od kiedy pobierasz';
+  $('openHint').textContent=p?'Zostaw puste, jeśli pryzma jest jeszcze zamknięta. Możesz otworzyć ją później jednym kliknięciem.':bl?'Zostaw puste, jeśli są jeszcze zamknięte. Pierwszy „−1 balot” ustawi datę sam.':'Zostaw puste, jeśli jeszcze nie bierzesz z tej partii. Od tej daty odejmuje się dzienne pobranie.';
+  $('rowStan').hidden=p||!editId;
+  $('more').hidden=h;$('pzPart').hidden=!p;$('blPart').hidden=!bl;$('moreSum').textContent=p?'Zapas i skarmianie (opcjonalnie)':'Obchody balotów (opcjonalnie)';
+  $('saveBtn').textContent=editId?'✓ Zapisz zmiany':'💾 Zapisz w magazynie';$('cancelEdit').hidden=!editId;}
+function formUI(){const v=readForm(),m=v.mat.trim(),d=+v.days,st=starchy(m),k=kind;
+  if(k==='pryzma'||k==='baloty'){
+    $('chips').innerHTML=MATS.map(x=>`<button type="button" class="chip c-${x[2]}${m===x[1]?' on':''}" data-m="${x[1]}">${x[0]} ${x[1]}</button>`).join('');
+    const pre=st?[[28,'4 tyg.'],[42,'6 tyg.'],[56,'8 tyg.'],[84,'12 tyg.']]:[[30,'30 dni'],[42,'42 dni (Std)'],[60,'60 dni']];
+    $('pre').style.gridTemplateColumns=`repeat(${pre.length},minmax(0,1fr))`;
+    $('pre').innerHTML=pre.map(n=>`<button type="button" class="chip${d===n[0]?' on':''}" data-d="${n[0]}">${n[1]}</button>`).join('');
+    $('daysTip').innerHTML=st?(`Kukurydza i GPS: z zakiszaczem min. 4 tyg., bez niego 6–8 tyg. Najlepsza strawność skrobi ok. 12 tyg., jeśli starczy starej paszy.`+(!v.inok&&d&&d<42?' <b>Bez zakiszacza '+d+' dni to za krótko.</b>':'')+(d&&d<28?' <b>Przed 4 tygodniem strawność skrobi spada nawet o 20%.</b>':'')):'';
+    const ok=v.date&&d>0;$('planPill').hidden=!ok;if(ok)$('planPill').textContent='Plan otwarcia: '+pl(iso(dnum(v.date)+d));
+    const fd=v.date?Math.max(0,(v.open?dnum(v.open):T())-dnum(v.date)):0;$('factOut').textContent=`${fd} ${dni(fd)}`;$('factSub').textContent=v.open?'Od daty przykrycia do otwarcia':'Od daty przykrycia do dziś';
+    const r=smRange(m),sm=v.sm===''?null:+v.sm;$('smPill').hidden=!r;if(r)$('smPill').textContent=`cel: ${r[0]}–${r[1]}%`;
+    $('smTip').innerHTML=r&&sm!=null?(sm<r[0]?`<b>${fmt(sm)}% to za mokro.</b> `+(st?'Kiszonka będzie zbyt mokra i źle się zakisi.':'Ponad 50% wody sprzyja fermentacji masłowej.'):sm>r[1]?`<b>${fmt(sm)}% to za sucho.</b> Materiał trudno dobrze ubić.`:''):'';
+    const a=+$('mwA').value,b2=+$('mwB').value;$('mwOut').textContent=a>0&&b2>0&&b2<a?`SM = ${fmt(b2)} g ÷ ${fmt(a)} g × 100 = ${fmt(b2/a*100)}%`:'Odważ ok. 150 g zielonki i susz w mikrofalówce krótkimi seriami, aż masa przestanie spadać.';}
+  $('pokChips').innerHTML=POKOSY.map(x=>`<button type="button" class="chip${v.pokos===x?' on':''}" data-pk="${x}" aria-pressed="${v.pokos===x}">${x} pokos</button>`).join('');
+  $('leftRow').style.visibility=v.open?'visible':'hidden';
+  let c='';
+  if(k==='pryzma'){const s=pile(Object.assign({},v,{open:'',leftM:''}));
+    if(s)c=`≈ ${fmt(s.total)} t paszy`+(s.daily?` • ${fmt(s.daily)} t/dzień • posuw ${fmt(s.posuw)} m/tydz. • starczy na ok. ${s.days} ${dni(s.days)}`+(s.slow?` ⚠️ za wolno (min. ${fmt(s.min)} m)`:''):'');}
+  else{const c0=pos(v.count),pd=pos(v.perDay);if(c0&&pd)c=`${c0} szt. ÷ ${fmt(pd)}/dzień ≈ ${Math.floor(c0/pd)} dni zapasu`;}
+  $('calc').textContent=c;
+  if(editId){const it=state.items.find(x=>x.id===editId);if(it){const s=pr(it)&&pile(it);$('fLeft').placeholder=s&&it.open?'ok. '+fmt(s.remM)+' (wyliczone)':'';$('fStan').placeholder=!pr(it)?'teraz wyliczone: '+bales(it).left:''}}
+  sput(DR,Object.assign(v,{kind,editId}));}
+function fill(v){const D={date:todayISO(),days:42,layers:6,every:14,dens:0.67};
+  for(const id in F){const k=F[id],x=v[k];$(id).value=x!==undefined&&x!==null&&x!==''?x:(D[k]??'')}
+  $('fInok').checked=!!v.inok;$('fErr').textContent='';$('more').open=!!(v.len||v.herd)}
+function resetForm(){editId=null;fill({});setKind(kind);formUI();sdel(DR)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('.ty');if(t){setKind(t.dataset.k,t.dataset.fo||null);formUI()}});
+$('pokChips').onclick=e=>{const b=e.target.closest('[data-pk]');if(b){$('fPokos').value=$('fPokos').value===b.dataset.pk?'':b.dataset.pk;formUI()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-m]');if(b){$('fMat').value=b.dataset.m;formUI()}};
+$('pre').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('fDays').value=b.dataset.d;formUI()}};
+$('clearOpen').onclick=()=>{$('fOpen').value='';formUI()};
+$('cancelEdit').onclick=()=>{const k=kind;resetForm();go(k==='siano'||k==='sloma'?k:'kiszonki')};
+$('mwUse').onclick=()=>{const a=+$('mwA').value,b=+$('mwB').value;if(!(a>0&&b>0&&b<a))return toast('Wpisz masę przed i po suszeniu (po < przed).');$('fSm').value=Math.round(b/a*1000)/10;$('mw').open=false;formUI()};
+$('f').addEventListener('input',formUI);$('f').addEventListener('change',formUI);
+$('f').onsubmit=e=>{e.preventDefault();const err=t=>{$('fErr').textContent=t},v=readForm(),n=k=>v[k]===''?'':+v[k],k=kind,h=k==='siano'||k==='sloma';
+  const mat=h?(v.hname.trim()||forma):v.mat.trim(),days=Math.round(+v.days),count=Math.round(+v.count);
+  if(!v.date)return err('Podaj datę.');
+  if(!h&&!mat)return err('Wpisz, z czego jest '+(k==='pryzma'?'pryzma.':'kiszonka.'));
+  if(!h&&!(days>=1&&days<=365))return err('Ilość dni kiszenia musi mieścić się w zakresie 1–365.');
+  if(k!=='pryzma'&&!(count>=1))return err('Podaj liczbę sztuk.');
+  if(v.open&&v.open<v.date)return err('Data otwarcia lub pobierania nie może być wcześniejsza niż data przykrycia lub zrobienia.');
+  for(const x of ['len','wid','hei','dens','herd','dose','perDay','layers','every','leftDraft','stanDraft'])if(v[x]!==''&&!(+v[x]>=0))return err('Liczby nie mogą być ujemne.');
+  if(!h&&v.sm!==''&&!(+v.sm>0&&+v.sm<100))return err('Sucha masa musi być między 0 a 100%.');
+  const rec={kind:k,mat,date:v.date,open:v.open,note:v.note.trim(),pokos:(k==='baloty'||k==='siano')&&POKOSY.includes(v.pokos)?v.pokos:''};
+  if(h)Object.assign(rec,{forma,count,perDay:n('perDay'),days:''});
+  else Object.assign(rec,{days,inok:v.inok,sm:n('sm')});
+  if(k==='baloty')Object.assign(rec,{count,perDay:n('perDay'),layers:n('layers'),every:n('every')||14});
+  if(k==='pryzma')Object.assign(rec,{count:'',len:n('len'),wid:n('wid'),hei:n('hei'),dens:n('dens')||0.67,herd:n('herd'),dose:n('dose')});
+  if(k==='pryzma'&&v.leftDraft!==''&&v.open){rec.leftM=+v.leftDraft;rec.leftAt=todayISO()}
+  if(k==='pryzma'&&!v.open){rec.leftM='';rec.leftAt=''}
+  const old=editId?state.items.find(x=>x.id===editId):null;
+  if(old&&k!=='pryzma'&&old.open&&pos(old.perDay)!==pos(rec.perDay)){rec.taken=(Number(old.taken)||0)+autoTaken(old);rec.pdFrom=todayISO()}
+  if(k!=='pryzma'&&v.stanDraft!==''){const st=Math.min(count,Math.round(+v.stanDraft));rec.taken=Math.max(0,count-st-autoTaken(Object.assign({},old||{},rec)))}
+  if(editId){const it=state.items.find(x=>x.id===editId);if(it){Object.assign(it,rec);delete it.demo;if(it.taken==null)it.taken=0}}
+  else state.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),taken:0,check:k==='baloty'?v.date:'',log:[]},rec));
+  const was=editId;resetForm();commit((was?'Zapisano zmiany: ':'Dodano do magazynu: ')+(h&&mat===forma?`${KIND[k].toLowerCase()}, ${forma.toLowerCase()}`:mat));go(h?k:'kiszonki')};
+
+/* lists */
+$('q').oninput=e=>{q=e.target.value;render()};$('qS').oninput=e=>{qS=e.target.value;render()};$('qL').oninput=e=>{qL=e.target.value;render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fk]');if(b){ui[b.dataset.fk]=b.dataset.fv;lput(UI,ui);render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;const [k,fo]=b.dataset.add.split('|');if(editId){editId=null;fill({})}setKind(k,fo||null);formUI();go('dodaj')});
+const sure=(a,id)=>{sureA=a;sureId=id;render();clearTimeout(sure.t);sure.t=setTimeout(()=>{sureA=sureId=null;render()},4000)};
+const isSure=(a,id)=>sureA===a&&sureId===id;
+const cardOf=id=>[...document.querySelectorAll('.card')].find(x=>x.dataset.id===id&&!x.closest('[hidden]'));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(!g)return;const it=state.items.find(x=>x.id===g.dataset.go);if(!it)return;
+  ui.filter='all';q='';$('q').value='';go(grp(it));render();const c=cardOf(it.id);if(c){c.classList.add('hl');try{c.scrollIntoView({behavior:'smooth',block:'center'})}catch(x){}setTimeout(()=>c.classList.remove('hl'),2500)}});
+document.addEventListener('click',e=>{const b=e.target.closest('.card [data-a]');if(!b)return;const id=b.closest('.card').dataset.id,idx=state.items.findIndex(x=>x.id===id),it=state.items[idx];if(!it)return;
+  const a=b.dataset.a,i=info(it);
+  if(a==='open'){if(i.st==='ferm'&&!isSure('open',id))return sure('open',id);sureA=null;it.open=todayISO();
+    commit(starchy(it.mat)&&i.el<28?`Otwarto ${it.mat} po ${i.el} ${dni(i.el)}. Przed 4 tygodniem strawność skrobi bywa niższa nawet o 20%.`:i.st==='ferm'?`Otwarto ${it.mat} ${i.left} ${dni(i.left)} przed planem.`:'Otwarto: '+it.mat+' ('+pl(it.open)+')')}
+  else if(a==='start'){it.open=todayISO();commit(`Zaczynasz pobierać: ${lab(it)}.`+(pos(it.perDay)?'':' Ustaw dzienne pobranie w edycji, a stan będzie się zmniejszał sam.'))}
+  else if(a==='take'){const first=!it.open;it.taken=pos(it.taken)+1;if(first)it.open=todayISO();const bb=bales(it);
+    commit(`Pobrano 1 szt. Zostało ${bb.left} szt.`+(bb.days!=null?`, na ok. ${bb.days} ${dni(bb.days)}.`:'.'),'Cofnij',()=>{it.taken=Math.max(0,pos(it.taken)-1);if(first)it.open='';$('toast').classList.remove('show');commit('Cofnięto.')})}
+  else if(a==='check'){it.check=todayISO();commit('Obchód zapisany: '+it.mat)}
+  else if(a==='adj'){const d=+b.dataset.d,bb=bales(it),L=Math.max(0,bb.left+d);if(L===bb.left)return toast('Stan jest już zerowy.');
+    const prev={count:it.count,taken:it.taken,open:it.open,pdFrom:it.pdFrom};
+    if(d<0&&!it.open)it.open=todayISO();let c=pos(it.count);if(L>c){it.count=L;c=L}it.taken=c-L-autoTaken(it);
+    commit(`${d>0?'Dodano':'Pobrano'} ${Math.abs(L-bb.left)} szt. Zostało ${L} szt.`,'Cofnij',()=>{Object.assign(it,prev);$('toast').classList.remove('show');commit('Cofnięto.')})}
+  else if(a==='pd+'||a==='pd-'){const old=pos(it.perDay),nv=Math.max(0,Math.round((old+(a==='pd+'?0.5:-0.5))*2)/2);if(nv===old)return;
+    it.taken=(Number(it.taken)||0)+autoTaken(it);it.pdFrom=todayISO();if(!it.open&&nv>0)it.open=todayISO();it.perDay=nv;
+    commit(nv?`Pobieranie: ${fmt(nv)} szt./dzień, od dziś.`:'Wyłączono codzienne pobieranie.')}
+  else if(a==='done'){if(!isSure('done',id))return sure('done',id);sureA=null;it.done=todayISO();if(calOpen===id)calOpen=null;
+    commit(`Przeniesiono do historii: ${lab(it)}.`,'Cofnij',()=>{delete it.done;$('toast').classList.remove('show');commit('Przywrócono do magazynu.')})}
+  else if(a==='undone'){delete it.done;commit(`Przywrócono do magazynu: ${lab(it)}.`)}
+  else if(a==='lopen'){logOpen=id;logTag='';render();const c=cardOf(id),t=c&&c.querySelector('.ltxt');if(t)t.focus()}
+  else if(a==='lcancel'){logOpen=null;render()}
+  else if(a==='cal'){calOpen=calOpen===id?null:id;render()}
+  else if(a==='lall'){logAll=logAll===id?null:id;render()}
+  else if(a==='ltag'){logTag=logTag===b.dataset.t?'':b.dataset.t;b.closest('.chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.t===logTag))}
+  else if(a==='ldel'){const k=b.dataset.k,L=it.log||[],j=L.findIndex(x=>x.k===k);if(j<0)return;const en=L.splice(j,1)[0];
+    commit('Usunięto wpis z dziennika.','Cofnij',()=>{(it.log=it.log||[]).push(en);$('toast').classList.remove('show');commit('Przywrócono wpis.')})}
+  else if(a==='lsave'){const c=b.closest('.card'),nt=c.querySelector('.ltxt').value.trim(),fi=c.querySelector('.lfile'),file=fi&&fi.files[0];
+    if(!logTag&&!nt&&!file)return toast('Wybierz, co zauważyłeś, albo wpisz notatkę.');
+    const en={k:Date.now().toString(36),d:todayISO(),t:logTag||'📝 Inne',n:nt};
+    const done=()=>{(it.log=it.log||[]).push(en);if(/Załatane/.test(en.t)&&isB(it))it.check=en.d;logOpen=null;logTag='';commit('Zapisano wpis: '+lab(it))};
+    if(!file||!assets)return done();
+    b.disabled=true;b.textContent='Wysyłam zdjęcie…';
+    shrink(file).then(bl=>assets.upload(bl)).then(r=>{en.img=r.id;done()}).catch(()=>{toast('Zdjęcie nie przeszło, zapisuję sam wpis.');done()})}
+  else if(a==='edit'){editId=id;fill(Object.assign({},it,{hname:hay(it)&&it.mat!==it.forma?it.mat:''}));if(b.dataset.more)$('more').open=true;setKind(it.kind,it.forma||null);formUI();go('dodaj')}
+  else if(a==='del'){if(!isSure('del',id))return sure('del',id);sureA=null;state.items.splice(idx,1);if(editId===id)resetForm();
+    commit('Usunięto: '+lab(it),'Cofnij',()=>{state.items.splice(Math.min(idx,state.items.length),0,it);$('toast').classList.remove('show');commit('Przywrócono: '+lab(it))})}});
+document.addEventListener('change',e=>{if(e.target.classList.contains('lfile')){const f=e.target.files[0],s=e.target.closest('.lrow').querySelector('.fname');if(s)s.textContent=f?f.name:''}
+  const k=e.target.dataset&&e.target.dataset.h;if(k&&e.target.tagName==='INPUT'&&e.target.value){state.cfg.h[k]=e.target.value;commit('Zapisano datę zbiorów.')}});
+function shrink(file){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/jpeg',0.8)};
+  img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};img.src=u})}
+
+/* hub buttons */
+function demo(){const t=T(),d=n=>iso(t-n);return [
+  {id:'d1'+t,kind:'pryzma',mat:'Kukurydza (całe rośliny)',date:d(68),days:42,open:d(14),note:'Silos nr 1 przy oborze • Skarmiana dla krów mlecznych',inok:true,len:35,wid:6,hei:2.5,dens:0.67,herd:60,dose:25,sm:33,log:[],demo:true},
+  {id:'d2'+t,kind:'pryzma',mat:'Trawa / Sianokiszonka (I pokos)',date:d(54),days:42,open:'',note:'Pryzma za stodołą • W pełni ukiszona',len:30,wid:5,hei:2,dens:0.65,herd:60,dose:10,sm:38,log:[],demo:true},
+  {id:'d3'+t,kind:'pryzma',mat:'Kukurydza późna + inokulant',date:d(18),days:42,open:'',note:'Silos nr 2 • W trakcie fermentacji',inok:true,log:[{k:'a3',d:d(2),t:'🌡️ Pomiar temp.',n:'24°C przy brzegu, w normie'}],demo:true},
+  {id:'d4'+t,kind:'baloty',mat:'Lucerna + Trawa',pokos:'II',date:d(50),days:42,open:d(6),note:'Składowisko przy wiacie • Owijane 6 warstw folii',count:70,perDay:2,taken:0,layers:6,every:14,check:d(20),sm:52,log:[{k:'a1',d:d(30),t:'🐦 Dziury w folii',n:'2 baloty od strony lasu'},{k:'a2',d:d(30),t:'🩹 Załatane',n:'taśmą'}],demo:true},
+  {id:'d5'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe',pokos:'I',date:d(95),count:90,perDay:1.5,open:d(20),note:'Pod wiatą północną',taken:0,log:[],demo:true},
+  {id:'d6'+t,kind:'siano',forma:'Małe kostki',mat:'Siano koniczynowe dla cieląt',pokos:'II',date:d(82),count:240,perDay:4,open:d(15),note:'Poddasze obory',taken:0,log:[],demo:true},
+  {id:'d7'+t,kind:'siano',forma:'Duże kostki',mat:'Siano z lucerny',pokos:'III',date:d(60),count:45,perDay:0,open:'',note:'Rezerwa zimowa w stodole',taken:0,log:[],demo:true},
+  {id:'d8'+t,kind:'sloma',forma:'Bele',mat:'Słoma pszenna (ścielenie)',date:d(110),count:140,perDay:2,open:d(30),note:'Stóg za gospodarstwem',taken:0,log:[],demo:true},
+  {id:'d9'+t,kind:'sloma',forma:'Małe kostki',mat:'Słoma jęczmienna',date:d(105),count:300,perDay:5,open:d(12),note:'Stodoła główna',taken:0,log:[],demo:true},
+  {id:'d10'+t,kind:'sloma',forma:'Duże kostki',mat:'Słoma pszenżytnia',date:d(102),count:60,perDay:1,open:d(10),note:'Hala magazynowa',taken:0,log:[],demo:true},
+  {id:'d11'+t,kind:'pryzma',mat:'Kukurydza zeszłoroczna (Silos nr 3)',date:d(210),days:42,open:d(150),done:d(25),note:'Zużyta w całości przed nowym zbiorem',inok:true,log:[],demo:true},
+  {id:'d12'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe',pokos:'III',date:d(180),count:55,perDay:1,open:d(90),done:d(32),note:'Skarmione w okresie jesiennym',taken:0,log:[],demo:true},
+  {id:'d13'+t,kind:'sloma',forma:'Duże kostki',mat:'Słoma owsiana',date:d(195),count:40,perDay:0.5,open:d(100),done:d(40),note:'Zużyta na ściółkę',taken:0,log:[],demo:true}]}
+$('demoBtn').onclick=()=>{state.items=state.items.filter(x=>!x.demo).concat(demo());commit('Wczytano przykładowe dane (Twoje wpisy zostały).')};
+$('clearBtn').onclick=()=>{if(!clearSure){clearSure=true;render();clearTimeout(clearSure.t);setTimeout(()=>{clearSure=false;render()},4000);return}
+  clearSure=false;const copy=JSON.parse(JSON.stringify(state));state.items=[];state.cfg={h:{}};
+  commit('Wyczyszczono cały magazyn.','Cofnij',()=>{state=copy;fixCfg();$('toast').classList.remove('show');commit('Przywrócono dane.')})};
+document.addEventListener('click',e=>{if(e.target.dataset&&e.target.dataset.demo)$('demoBtn').click()});
+$('legGo').onclick=()=>{let n=0;legacySrc().forEach(([k,it])=>{n+=mergeIn(it);lput(k,1)});commit(`Przeniesiono ${n} ${plf(n,'wpis','wpisy','wpisów')} do Twojej ewidencji.`)};
+$('legSkip').onclick=()=>{legacySrc().forEach(([k])=>lput(k,1));render()};
+
+const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+const n1=v=>v==null?'':String(Math.round(v*10)/10).replace('.',',');
+const fileOut=(name,data)=>{if(window.AgroAndroid){toast(AgroAndroid.saveFile(name,name.endsWith('.csv')?'text/csv':'application/json',data));return}const type=name.endsWith('.csv')?'text/csv':'application/json',blob=new Blob([data],{type});
+  try{const f=new File([blob],name,{type});if(navigator.canShare&&navigator.canShare({files:[f]})&&/Android|iPhone|iPad/i.test(navigator.userAgent))return navigator.share({files:[f],title:name}).then(()=>toast('Udostępniono '+name),()=>{})}catch(e){}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Pobrano '+name)};
+const saveOrCopy=(name,data,what)=>{if(!(window.claude&&window.claude.use))return fileOut(name,data);const copy=()=>{try{navigator.clipboard.writeText(data).then(()=>toast(`Skopiowano ${what} do schowka.`),()=>toast('Nie udało się zapisać pliku.'))}catch(e){toast('Zapis pliku niedostępny w tym widoku.')}};
+  if(!dl)return copy();dl.save({filename:name,data}).then(r=>{if(r.status==='saved')toast('Zapisano '+name)}).catch(e=>{if(e&&e.code!=='declined')copy()})};
+$('csvBtn').onclick=()=>{
+  const rows=[['Magazyn','Typ','Materiał / forma','Pokos','Zakiszacz','Liczba szt.','Data przykrycia / zrobienia','Dni kiszenia','Plan otwarcia','Otwarte / pobierane od','Zakończone','Status','Zapas (t)','Zostało (t)','Zostało (m)','Zostało szt.','Pobranie szt./dzień','Starczy na (dni)','Posuw (m/tydz.)','Warstwy folii','SM %','Ostatni wpis w dzienniku','Lokalizacja / uwagi']]
+    .concat(state.items.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(it=>{const i=info(it),s=pr(it)?pile(it):null,b=pr(it)?null:bales(it),L=logs(it);
+      return [grp(it)==='kiszonki'?'Kiszonki':KIND[it.kind],pr(it)?'Pryzma':isB(it)?'Baloty kiszonki':KIND[it.kind],hay(it)?it.forma+(it.mat&&it.mat!==it.forma?' – '+it.mat:''):it.mat,it.pokos?it.pokos:'',kis(it)?(it.inok?'tak':'nie'):'',pr(it)?'':it.count,pl(it.date),kis(it)?it.days:'',kis(it)?pl(i.plan):'',pl(it.open),pl(it.done),stTxt(it,i).replace(/^\S+\s/,''),
+        s?n1(s.total):'',s&&!it.done?n1(s.remT):'',s&&!it.done?n1(s.remM):'',b&&!it.done?b.left:'',b&&b.pd?n1(b.pd):'',it.done?'':s?(s.days??''):b?(b.days??''):'',s&&s.posuw!=null?n1(s.posuw):'',isB(it)&&b.layers?b.layers:'',it.sm??'',L.length?pl(L[0].d)+' '+L[0].t+(L[0].n?': '+L[0].n:''):'',it.note]}));
+  saveOrCopy('agromagazyn-'+todayISO()+'.csv','﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'CSV')};
+$('bkSave').onclick=()=>saveOrCopy('agromagazyn-kopia-'+todayISO()+'.json',JSON.stringify({app:'AgroMagazyn',v:3,exported:todayISO(),items:state.items,cfg:state.cfg},null,1),'kopię');
+$('bkLoad').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;f.text().then(t=>{let d;try{d=JSON.parse(t)}catch(x){return toast('To nie jest plik kopii AgroMagazynu.')}
+  if(!d||!Array.isArray(d.items))return toast('To nie jest plik kopii AgroMagazynu.');
+  const n=mergeIn(d.items);if(d.cfg&&d.cfg.h&&typeof d.cfg.h==='object')Object.keys(d.cfg.h).forEach(k=>{if(isD(d.cfg.h[k]))state.cfg.h[k]=d.cfg.h[k]});
+  commit(n?`Wczytano ${n} ${plf(n,'pozycję','pozycje','pozycji')} z kopii.`:'W kopii nie było poprawnych pozycji.')},()=>toast('Nie udało się odczytać pliku.'))};
+
+const dr=sget(DR);
+if(dr){editId=dr.editId&&state.items.some(x=>x.id===dr.editId)?dr.editId:null;fill(dr);kind=dr.kind||kind;forma=dr.forma||forma}else fill({});
+setKind(kind);formUI();route();render();
+if(window.claude&&window.claude.use){
+  window.claude.use('downloads').then(d=>{dl=d},()=>{});
+  window.claude.use('assets').then(x=>{assets=x;if(x&&logOpen)render()},()=>{});
+}
+boot();
+$('hideNote').onclick=()=>{lput('agm-note-ok',1);syncTxt()};
+if(!(window.claude&&window.claude.use)){
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+setInterval(render,6e5);
+}
+</script>
+</body>
+</html>

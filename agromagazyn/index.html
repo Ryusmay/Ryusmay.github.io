@@ -275,6 +275,12 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
 .bar.g i{background:#5aa831!important}
 .bar.o i{background:#f59e0b!important}
 .cact{justify-content:flex-end}
+.adj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 12px}
+.bstock .adj{margin:10px 0 0}
+.adj button{min-height:46px;border-radius:12px;font-weight:800;font-size:15px;border:2px solid var(--brand);white-space:nowrap}
+.adj .m{background:var(--brand);color:#fff}
+.adj .p{background:var(--card);color:var(--brand)}
+.pk{display:inline-block;margin-left:6px;background:light-dark(#eef7d3,#243112);color:light-dark(#3f5110,#c7e086);border:1px solid light-dark(#cfe59a,#4a6320);border-radius:6px;padding:0 7px;letter-spacing:.03em}
 .cact .a-g{background:var(--brand);border-color:var(--brand);color:#fff}
 .cact .a-o{background:#f59e0b;border-color:#f59e0b;color:#1a1a1a}
 .cact .a-r{background:light-dark(#fdf0f1,#3a1518);border-color:light-dark(#f2c8cd,#6b2a31);color:light-dark(#b02a3a,#f19aa5)}
@@ -329,6 +335,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
           <h2 class="ft"><span class="mark"></span><span id="fSub">Krok 2: uzupełnij dane</span></h2>
           <div class="fld"><label class="lab" for="fDate"><span><span id="dateLab">Data przykrycia</span> <span class="req">*</span></span></label><input class="in" type="date" id="fDate"></div>
           <div class="fld" id="rowHname" hidden><label class="lab" for="fHname"><span>Nazwa partii <span class="opt">(opcjonalne)</span></span></label><input class="in" id="fHname" autocomplete="off" placeholder="np. Siano łąkowe (I pokos)"></div>
+          <div class="fld" id="rowPokos" hidden><div class="lab"><span>Który pokos <span class="opt">(opcjonalne)</span></span></div><div class="chips pokc" id="pokChips"></div><input type="hidden" id="fPokos"></div>
           <div class="fld r2" id="countRow" hidden>
             <div><label class="lab" for="fCount"><span>Liczba sztuk <span class="req">*</span></span></label><input class="in" type="number" inputmode="numeric" min="1" id="fCount" placeholder="np. 84"></div>
             <div id="layWrap"><label class="lab" for="fLayers">Warstwy folii</label><input class="in" type="number" inputmode="numeric" min="1" max="20" id="fLayers" placeholder="np. 6"></div>
@@ -451,7 +458,8 @@ const TYPES=[['pryzma','','Kiszonka w pryzmie'],['baloty','','Kiszonka w balotac
 const FLT=[['all','Wszystkie'],['pryzma','⛰️ Pryzmy'],['baloty','🛢️ Baloty kiszonki'],['ready','✅ Gotowe do otwarcia'],['ferm','⏳ Kiszą się'],['open','🐄 Otwarte']];
 const SFLT=[['all','Wszystkie'],['Bele','Bele'],['Małe kostki','Małe kostki'],['Duże kostki','Duże kostki']];
 const HFLT=[['all','Wszystkie','f-a'],['kiszonki','⛰️ Kiszonka','f-k'],['siano','🌿 Siano','f-s'],['sloma','🌾 Słoma','f-l']];
-const F={fDate:'date',fMat:'mat',fCount:'count',fLayers:'layers',fDays:'days',fOpen:'open',fNote:'note',fLen:'len',fWid:'wid',fHei:'hei',fDens:'dens',fHerd:'herd',fDose:'dose',fPerDay:'perDay',fEvery:'every',fLeft:'leftDraft',fSm:'sm',fStan:'stanDraft',fHname:'hname'};
+const F={fDate:'date',fMat:'mat',fCount:'count',fLayers:'layers',fDays:'days',fOpen:'open',fNote:'note',fLen:'len',fWid:'wid',fHei:'hei',fDens:'dens',fHerd:'herd',fDose:'dose',fPerDay:'perDay',fEvery:'every',fLeft:'leftDraft',fSm:'sm',fStan:'stanDraft',fHname:'hname',fPokos:'pokos'};
+const POKOSY=['I','II','III','IV'];
 const TAGS=['🔥 Grzeje się','🍄 Pleśń','💧 Zawilgocone','🐦 Dziury w folii','🐭 Gryzonie','🩹 Załatane','🌡️ Pomiar temp.','👃 Pachnie dobrze','📝 Inne'];
 const VIEWS=['start','dodaj','kiszonki','siano','sloma','historia'];
 const KL='agk-local',KM='agk-mode';
@@ -466,7 +474,7 @@ const starchy=m=>/kukurydz|gps|zbo|zbó/i.test(m||'');
 const winter=()=>[11,12,1,2,3].includes(new Date().getMonth()+1);
 const pr=it=>it.kind==='pryzma',isB=it=>it.kind==='baloty',hay=it=>it.kind==='siano'||it.kind==='sloma',kis=it=>!hay(it);
 const grp=it=>hay(it)?it.kind:'kiszonki';
-const lab=it=>hay(it)?(it.mat&&it.mat!==it.forma?it.mat:`${KIND[it.kind]}: ${(it.forma||'').toLowerCase()}`):it.mat;
+const lab=it=>(hay(it)?(it.mat&&it.mat!==it.forma?it.mat:`${KIND[it.kind]}: ${(it.forma||'').toLowerCase()}`):it.mat)+(it.pokos?` (${it.pokos} pokos)`:'');
 const title=it=>hay(it)?(it.mat||it.forma):it.mat;
 const eyebrow=it=>pr(it)?'Kiszonka w pryzmie':isB(it)?'Kiszonka w balotach':({'Bele':'Bela','Małe kostki':'Mała kostka','Duże kostki':'Duża kostka'}[it.forma]||it.forma)+' '+(it.kind==='siano'?'siana':'słomy');
 const illKey=it=>hay(it)?it.kind+'|'+(it.forma||'Bele'):it.kind;
@@ -479,7 +487,7 @@ function pile(it){const L=pos(it.len),W=pos(it.wid),H=pos(it.hei);if(!(L&&W&&H))
   const remT=remM*tpm,posuw=daily?daily*7/tpm:null;
   return {L,total:L*tpm,remM,remT,daily,posuw,min,slow:posuw!=null&&posuw<min,days:daily?Math.floor(remT/daily):null,pct:Math.round(remM/L*100)}}
 const autoTaken=(it,at)=>{const from=it.pdFrom||it.open;return from&&pos(it.perDay)?Math.floor(pos(it.perDay)*Math.max(0,(at??T())-dnum(from))):0};
-function bales(it){const c=pos(it.count),pd=pos(it.perDay),used=Math.min(c,pos(it.taken)+autoTaken(it)),left=c-used,every=pos(it.every)||14,last=it.check||it.date,since=Math.max(0,T()-dnum(last));
+function bales(it){const c=pos(it.count),pd=pos(it.perDay),used=Math.max(0,Math.min(c,(Number(it.taken)||0)+autoTaken(it))),left=c-used,every=pos(it.every)||14,last=it.check||it.date,since=Math.max(0,T()-dnum(last));
   return {c,left,pd,days:pd&&left?Math.floor(left/pd):null,every,last,since,due:isB(it)&&left>0&&since>=every,layers:pos(it.layers)||null,pct:c?Math.round(left/c*100):0}}
 function stTxt(it,i){if(it.done)return `✔️ Zakończone ${pl(it.done)}`;
   const b=pr(it)?null:bales(it);
@@ -558,9 +566,10 @@ function stockHtml(it){
     ${isB(it)&&b.layers&&b.layers<6?`<div class="warn">⚠️ ${b.layers} warstwy folii: przy mniej niż 6 straty i pleśń rosną wyraźnie. Sprawdzaj te baloty częściej.</div>`:''}
     ${b.due?'<div class="warn">🔍 Czas na obchód: sprawdź dziury po ptakach i gryzoniach, zaklej taśmą.</div>':''}</div>`}
 
-function chd(it){return `<div class="chd"><div class="cbox">${ill(illKey(it))}</div><div><div class="eyeb${hay(it)?' hy':''}">${eyebrow(it)}</div><h3>${esc(title(it))}</h3>${it.note?`<p class="note">📍 ${esc(it.note)}</p>`:''}</div></div>`}
+function chd(it){return `<div class="chd"><div class="cbox">${ill(illKey(it))}</div><div><div class="eyeb${hay(it)?' hy':''}">${eyebrow(it)}${it.pokos?`<span class="pk">${esc(it.pokos)} pokos</span>`:''}</div><h3>${esc(title(it))}</h3>${it.note?`<p class="note">📍 ${esc(it.note)}</p>`:''}</div></div>`}
+const adjBtns=()=>`<div class="adj">${[-5,-1,1,5].map(d=>`<button type="button" data-a="adj" data-d="${d}" class="${d<0?'m':'p'}" aria-label="${d<0?'Pobierz':'Dodaj'} ${Math.abs(d)} szt.">${d<0?'−':'+'}${Math.abs(d)} szt.</button>`).join('')}</div>`;
 function balotyStock(it,b){return `<div class="bstock"><b>Zapas balotów kiszonki:</b> <span class="small" style="margin:0">Start: ${b.c} szt. • Pobieranie: ${b.pd?fmt(b.pd)+' szt./dzień':'nie ustalono'}</span>
-  <div class="row"><span class="zost">Zostało: ${b.left} szt.</span>${b.left>0&&(it.open||info(it).st==='ready')?'<button type="button" data-a="take">−1 szt.</button>':''}${b.days!=null&&it.open?`<span class="small" style="margin:0">starczy na ~${b.days} ${dni(b.days)}</span>`:''}</div>
+  <div class="row"><span class="zost">Zostało: ${b.left} szt.</span>${b.days!=null&&it.open?`<span class="small" style="margin:0">starczy na ~${b.days} ${dni(b.days)}</span>`:''}</div>${adjBtns()}
   <p class="small">Folia: ${b.layers?b.layers+' warstw':'nie podano'} • obchód: ${pl(b.last)} (${b.since?b.since+' '+dni(b.since)+' temu':'dziś'})</p>
   ${b.layers&&b.layers<6?`<div class="warn">⚠️ ${b.layers} warstwy folii: przy mniej niż 6 straty i pleśń rosną wyraźnie. Sprawdzaj te baloty częściej.</div>`:''}
   ${b.due?'<div class="warn">🔍 Czas na obchód: sprawdź dziury po ptakach i gryzoniach, zaklej taśmą.</div>':''}</div>`}
@@ -573,13 +582,12 @@ function cardHtml(it){const i=info(it),b=pr(it)?null:bales(it),S=a=>sureA===a&&s
     <div class="prog"><span>Fermentacja: ${i.el} / ${esc(it.days)} dni</span><b>${i.pct}%</b></div><div class="bar"><i style="width:${i.pct}%"></i></div>
     ${pr(it)?stockHtml(it):''}`}
   else body=`${it.demo?'<div class="bdg"><span class="b demo">przykład</span></div>':''}
-    <div class="remain"><div><span class="l">Pozostało w zapasie</span><b>${b.left} szt.</b> <small>/ z ${b.c} szt.</small></div><div class="ok${b.days!=null&&b.left>0?'':' no'}">${b.left<=0?'Wszystko zużyte':b.days!=null?`Starczy na ~${b.days} ${dni(b.days)}`:'Nie pobierane codziennie'}</div></div>
+    <div class="remain"><div><span class="l">Pozostało w zapasie</span><b>${b.left} szt.</b> <small>/ z ${b.c} szt.</small></div><div class="ok${b.days!=null&&b.left>0?'':' no'}">${b.left<=0?'Wszystko zużyte':b.days!=null?`Starczy na ~${b.days} ${dni(b.days)}`:'Nie pobierane codziennie'}</div></div>${adjBtns()}
     <dl class="grid"><div><dt>Data sprasowania</dt><dd>${pl(it.date)}</dd></div><div><dt>Pobieranie dzienne</dt><dd><span class="stp"><button type="button" data-a="pd-" aria-label="Mniej o pół sztuki">−</button><b>${fmt(b.pd)} szt./d</b><button type="button" data-a="pd+" aria-label="Więcej o pół sztuki">+</button></span></dd></div></dl>
     <div class="prog"><span>Poziom zapasu</span><b>${b.pct}%</b></div><div class="bar ${it.kind==='siano'?'g':'o'}"><i style="width:${b.pct}%"></i></div>
     ${it.open&&b.pd?`<p class="small">Pobierane od ${pl(it.pdFrom||it.open)}, ubywa ${fmt(b.pd)} szt. dziennie${b.days!=null?`, starczy do ${pl(iso(T()+b.days))}`:''}.</p>`:''}`;
   const acts=[];
   if(!it.open&&kis(it))acts.push(`<button type="button" class="a-g${S('open')?' sure':''}" data-a="open">${S('open')?`Za wcześnie o ${i.left} ${dni(i.left)}. Otworzyć?`:'🔓 Otwórz dzisiaj'}</button>`);
-  if(hay(it)&&b.left>0)acts.push('<button type="button" class="a-g" data-a="take">−1 szt. teraz</button>');
   if(isB(it)&&b.left>0)acts.push('<button type="button" data-a="check">✓ Obchód dziś</button>');
   acts.push(`<button type="button" class="a-o${S('done')?' sure':''}" data-a="done">${S('done')?'Na pewno zakończyć?':'📜 Zakończ / Historia'}</button>`);
   if(logOpen!==it.id)acts.push('<button type="button" data-a="lopen">📝 Wpis</button>');
@@ -616,7 +624,7 @@ function render(){
   $('sSt').innerHTML=hst(Sa);$('lSt').innerHTML=hst(Sl);$('hCnt').textContent=H.length;
   const chips=(L,key,cls)=>L.map(f=>`<button type="button" data-fk="${key}" data-fv="${f[0]}" class="${(f[2]||'')+(ui[key]===f[0]?' on':'')}">${f[1]}</button>`).join('');
   $('flt').innerHTML=chips(FLT,'filter');$('sFlt').innerHTML=chips(SFLT,'sf');$('lFlt').innerHTML=chips(SFLT,'lf');$('hFlt').innerHTML=chips(HFLT,'hf');
-  const byDate=(a,b)=>(pr(a)===pr(b)?0:pr(a)?-1:1)||a.date.localeCompare(b.date),has=(it,qq)=>!qq||(title(it)+' '+(it.note||'')+' '+eyebrow(it)).toLowerCase().includes(qq);
+  const byDate=(a,b)=>(pr(a)===pr(b)?0:pr(a)?-1:1)||a.date.localeCompare(b.date),has=(it,qq)=>!qq||(title(it)+' '+(it.note||'')+' '+eyebrow(it)+(it.pokos?' '+it.pokos+' pokos':'')).toLowerCase().includes(qq);
   const f=ui.filter,vis=K.filter(it=>(f==='all'||f===it.kind||f===info(it).st)&&has(it,q.trim().toLowerCase())).sort(byDate);
   const emptyK=K.length?'Brak wpisów pasujących do wyszukiwania lub filtra.':'Nie masz jeszcze kiszonek w magazynie.<br><button type="button" class="addm" data-add="pryzma">Dodaj pryzmę albo baloty</button> · <button type="button" class="addm" data-demo="1">zobacz przykłady</button>';
   $('lKis').innerHTML=mode==='loading'?loadingP:vis.length?vis.map(cardHtml).join(''):`<p class="empty">${emptyK}</p>`;
@@ -673,7 +681,7 @@ function legacySrc(){const out=[],v1=lget('agrokiszonka-v1');
   if(v1&&Array.isArray(v1.items)&&!lget('agk-v1-done')){const it=v1.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-v1-done',it])}
   if(mode==='cloud'){const lc=lget(KL);if(lc&&Array.isArray(lc.items)&&!lget('agk-local-done-'+uid)){const it=lc.items.filter(x=>!x.demo&&!state.items.some(y=>y.id===x.id));if(it.length)out.push(['agk-local-done-'+uid,it])}}
   return out}
-const KEYS=['id','kind','mat','forma','pdFrom','date','days','open','done','note','count','inok','len','wid','hei','dens','herd','dose','leftM','leftAt','layers','perDay','taken','every','check','sm','demo'];
+const KEYS=['id','kind','mat','forma','pdFrom','pokos','date','days','open','done','note','count','inok','len','wid','hei','dens','herd','dose','leftM','leftAt','layers','perDay','taken','every','check','sm','demo'];
 const isD=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v);
 function clean(x){if(!x||typeof x!=='object'||!KIND[x.kind]||!isD(x.date))return null;
   const h=x.kind==='siano'||x.kind==='sloma';
@@ -681,6 +689,7 @@ function clean(x){if(!x||typeof x!=='object'||!KIND[x.kind]||!isD(x.date))return
   const o={};KEYS.forEach(k=>{if(x[k]!==undefined&&x[k]!==null&&typeof x[k]!=='object'&&typeof x[k]!=='function')o[k]=x[k]});
   if(typeof o.id!=='string'||!o.id)o.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   if(h&&(typeof o.mat!=='string'||!o.mat.trim()))o.mat=o.forma;
+  if(o.pokos&&!['I','II','III','IV'].includes(o.pokos))o.pokos='';
   ['open','done','check','leftAt','pdFrom'].forEach(k=>{if(o[k]&&!isD(o[k]))o[k]=''});
   o.log=Array.isArray(x.log)?x.log.filter(e=>e&&isD(e.d)&&typeof e.t==='string').map(e=>{const r={k:String(e.k||Math.random().toString(36).slice(2)),d:e.d,t:e.t,n:typeof e.n==='string'?e.n:''};if(typeof e.img==='string')r.img=e.img;return r}):[];
   return o}
@@ -705,7 +714,7 @@ function setKind(k,fo){kind=k;if(fo)forma=fo;ui.kind=k;ui.forma=forma;lput(UI,ui
   $('fTitle').textContent=editId?'Edytuj towar w magazynie':'Dodaj towary do magazynu';
   $('fSub').textContent=(editId?'Edytujesz: ':'Krok 2: ')+(p?'kiszonka w pryzmie':bl?'kiszonka w balotach':`${forma.toLowerCase()} ${hw}`);
   $('dateLab').textContent=p?'Data przykrycia':bl?'Data owinięcia':'Data sprasowania';
-  $('kisPart').hidden=h;$('rowHname').hidden=!h;$('countRow').hidden=p;$('layWrap').hidden=!bl;$('rowPer').hidden=p;
+  $('kisPart').hidden=h;$('rowHname').hidden=!h;$('rowPokos').hidden=!(bl||k==='siano');$('countRow').hidden=p;$('layWrap').hidden=!bl;$('rowPer').hidden=p;
   $('matLab').textContent=p?'Z czego ta pryzma':'Z czego te baloty';
   $('openLab').textContent=p?'Kiedy została otwarta':bl?'Kiedy otwarte':'Od kiedy pobierasz';
   $('openHint').textContent=p?'Zostaw puste, jeśli pryzma jest jeszcze zamknięta. Możesz otworzyć ją później jednym kliknięciem.':bl?'Zostaw puste, jeśli są jeszcze zamknięte. Pierwszy „−1 balot” ustawi datę sam.':'Zostaw puste, jeśli jeszcze nie bierzesz z tej partii. Od tej daty odejmuje się dzienne pobranie.';
@@ -724,6 +733,7 @@ function formUI(){const v=readForm(),m=v.mat.trim(),d=+v.days,st=starchy(m),k=ki
     const r=smRange(m),sm=v.sm===''?null:+v.sm;$('smPill').hidden=!r;if(r)$('smPill').textContent=`cel: ${r[0]}–${r[1]}%`;
     $('smTip').innerHTML=r&&sm!=null?(sm<r[0]?`<b>${fmt(sm)}% to za mokro.</b> `+(st?'Kiszonka będzie zbyt mokra i źle się zakisi.':'Ponad 50% wody sprzyja fermentacji masłowej.'):sm>r[1]?`<b>${fmt(sm)}% to za sucho.</b> Materiał trudno dobrze ubić.`:''):'';
     const a=+$('mwA').value,b2=+$('mwB').value;$('mwOut').textContent=a>0&&b2>0&&b2<a?`SM = ${fmt(b2)} g ÷ ${fmt(a)} g × 100 = ${fmt(b2/a*100)}%`:'Odważ ok. 150 g zielonki i susz w mikrofalówce krótkimi seriami, aż masa przestanie spadać.';}
+  $('pokChips').innerHTML=POKOSY.map(x=>`<button type="button" class="chip${v.pokos===x?' on':''}" data-pk="${x}" aria-pressed="${v.pokos===x}">${x} pokos</button>`).join('');
   $('leftRow').style.visibility=v.open?'visible':'hidden';
   let c='';
   if(k==='pryzma'){const s=pile(Object.assign({},v,{open:'',leftM:''}));
@@ -738,6 +748,7 @@ function fill(v){const D={date:todayISO(),days:42,layers:6,every:14,dens:0.67};
 function resetForm(){editId=null;fill({});setKind(kind);formUI();sdel(DR)}
 
 document.addEventListener('click',e=>{const t=e.target.closest('.ty');if(t){setKind(t.dataset.k,t.dataset.fo||null);formUI()}});
+$('pokChips').onclick=e=>{const b=e.target.closest('[data-pk]');if(b){$('fPokos').value=$('fPokos').value===b.dataset.pk?'':b.dataset.pk;formUI()}};
 $('chips').onclick=e=>{const b=e.target.closest('[data-m]');if(b){$('fMat').value=b.dataset.m;formUI()}};
 $('pre').onclick=e=>{const b=e.target.closest('[data-d]');if(b){$('fDays').value=b.dataset.d;formUI()}};
 $('clearOpen').onclick=()=>{$('fOpen').value='';formUI()};
@@ -753,7 +764,7 @@ $('f').onsubmit=e=>{e.preventDefault();const err=t=>{$('fErr').textContent=t},v=
   if(v.open&&v.open<v.date)return err('Data otwarcia lub pobierania nie może być wcześniejsza niż data przykrycia lub zrobienia.');
   for(const x of ['len','wid','hei','dens','herd','dose','perDay','layers','every','leftDraft','stanDraft'])if(v[x]!==''&&!(+v[x]>=0))return err('Liczby nie mogą być ujemne.');
   if(!h&&v.sm!==''&&!(+v.sm>0&&+v.sm<100))return err('Sucha masa musi być między 0 a 100%.');
-  const rec={kind:k,mat,date:v.date,open:v.open,note:v.note.trim()};
+  const rec={kind:k,mat,date:v.date,open:v.open,note:v.note.trim(),pokos:(k==='baloty'||k==='siano')&&POKOSY.includes(v.pokos)?v.pokos:''};
   if(h)Object.assign(rec,{forma,count,perDay:n('perDay'),days:''});
   else Object.assign(rec,{days,inok:v.inok,sm:n('sm')});
   if(k==='baloty')Object.assign(rec,{count,perDay:n('perDay'),layers:n('layers'),every:n('every')||14});
@@ -761,7 +772,7 @@ $('f').onsubmit=e=>{e.preventDefault();const err=t=>{$('fErr').textContent=t},v=
   if(k==='pryzma'&&v.leftDraft!==''&&v.open){rec.leftM=+v.leftDraft;rec.leftAt=todayISO()}
   if(k==='pryzma'&&!v.open){rec.leftM='';rec.leftAt=''}
   const old=editId?state.items.find(x=>x.id===editId):null;
-  if(old&&k!=='pryzma'&&old.open&&pos(old.perDay)!==pos(rec.perDay)){rec.taken=pos(old.taken)+autoTaken(old);rec.pdFrom=todayISO()}
+  if(old&&k!=='pryzma'&&old.open&&pos(old.perDay)!==pos(rec.perDay)){rec.taken=(Number(old.taken)||0)+autoTaken(old);rec.pdFrom=todayISO()}
   if(k!=='pryzma'&&v.stanDraft!==''){const st=Math.min(count,Math.round(+v.stanDraft));rec.taken=Math.max(0,count-st-autoTaken(Object.assign({},old||{},rec)))}
   if(editId){const it=state.items.find(x=>x.id===editId);if(it){Object.assign(it,rec);delete it.demo;if(it.taken==null)it.taken=0}}
   else state.items.push(Object.assign({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),taken:0,check:k==='baloty'?v.date:'',log:[]},rec));
@@ -784,8 +795,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.card [data-a]')
   else if(a==='take'){const first=!it.open;it.taken=pos(it.taken)+1;if(first)it.open=todayISO();const bb=bales(it);
     commit(`Pobrano 1 szt. Zostało ${bb.left} szt.`+(bb.days!=null?`, na ok. ${bb.days} ${dni(bb.days)}.`:'.'),'Cofnij',()=>{it.taken=Math.max(0,pos(it.taken)-1);if(first)it.open='';$('toast').classList.remove('show');commit('Cofnięto.')})}
   else if(a==='check'){it.check=todayISO();commit('Obchód zapisany: '+it.mat)}
+  else if(a==='adj'){const d=+b.dataset.d,bb=bales(it),L=Math.max(0,bb.left+d);if(L===bb.left)return toast('Stan jest już zerowy.');
+    const prev={count:it.count,taken:it.taken,open:it.open,pdFrom:it.pdFrom};
+    if(d<0&&!it.open)it.open=todayISO();let c=pos(it.count);if(L>c){it.count=L;c=L}it.taken=c-L-autoTaken(it);
+    commit(`${d>0?'Dodano':'Pobrano'} ${Math.abs(L-bb.left)} szt. Zostało ${L} szt.`,'Cofnij',()=>{Object.assign(it,prev);$('toast').classList.remove('show');commit('Cofnięto.')})}
   else if(a==='pd+'||a==='pd-'){const old=pos(it.perDay),nv=Math.max(0,Math.round((old+(a==='pd+'?0.5:-0.5))*2)/2);if(nv===old)return;
-    it.taken=pos(it.taken)+autoTaken(it);it.pdFrom=todayISO();if(!it.open&&nv>0)it.open=todayISO();it.perDay=nv;
+    it.taken=(Number(it.taken)||0)+autoTaken(it);it.pdFrom=todayISO();if(!it.open&&nv>0)it.open=todayISO();it.perDay=nv;
     commit(nv?`Pobieranie: ${fmt(nv)} szt./dzień, od dziś.`:'Wyłączono codzienne pobieranie.')}
   else if(a==='done'){if(!isSure('done',id))return sure('done',id);sureA=null;it.done=todayISO();if(calOpen===id)calOpen=null;
     commit(`Przeniesiono do historii: ${lab(it)}.`,'Cofnij',()=>{delete it.done;$('toast').classList.remove('show');commit('Przywrócono do magazynu.')})}
@@ -819,15 +834,15 @@ function demo(){const t=T(),d=n=>iso(t-n);return [
   {id:'d1'+t,kind:'pryzma',mat:'Kukurydza (całe rośliny)',date:d(68),days:42,open:d(14),note:'Silos nr 1 przy oborze • Skarmiana dla krów mlecznych',inok:true,len:35,wid:6,hei:2.5,dens:0.67,herd:60,dose:25,sm:33,log:[],demo:true},
   {id:'d2'+t,kind:'pryzma',mat:'Trawa / Sianokiszonka (I pokos)',date:d(54),days:42,open:'',note:'Pryzma za stodołą • W pełni ukiszona',len:30,wid:5,hei:2,dens:0.65,herd:60,dose:10,sm:38,log:[],demo:true},
   {id:'d3'+t,kind:'pryzma',mat:'Kukurydza późna + inokulant',date:d(18),days:42,open:'',note:'Silos nr 2 • W trakcie fermentacji',inok:true,log:[{k:'a3',d:d(2),t:'🌡️ Pomiar temp.',n:'24°C przy brzegu, w normie'}],demo:true},
-  {id:'d4'+t,kind:'baloty',mat:'Lucerna + Trawa (II pokos)',date:d(50),days:42,open:d(6),note:'Składowisko przy wiacie • Owijane 6 warstw folii',count:70,perDay:2,taken:0,layers:6,every:14,check:d(20),sm:52,log:[{k:'a1',d:d(30),t:'🐦 Dziury w folii',n:'2 baloty od strony lasu'},{k:'a2',d:d(30),t:'🩹 Załatane',n:'taśmą'}],demo:true},
-  {id:'d5'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe (I pokos)',date:d(95),count:90,perDay:1.5,open:d(20),note:'Pod wiatą północną',taken:0,log:[],demo:true},
-  {id:'d6'+t,kind:'siano',forma:'Małe kostki',mat:'Siano koniczynowe dla cieląt',date:d(82),count:240,perDay:4,open:d(15),note:'Poddasze obory',taken:0,log:[],demo:true},
-  {id:'d7'+t,kind:'siano',forma:'Duże kostki',mat:'Siano z lucerny (II pokos)',date:d(60),count:45,perDay:0,open:'',note:'Rezerwa zimowa w stodole',taken:0,log:[],demo:true},
+  {id:'d4'+t,kind:'baloty',mat:'Lucerna + Trawa',pokos:'II',date:d(50),days:42,open:d(6),note:'Składowisko przy wiacie • Owijane 6 warstw folii',count:70,perDay:2,taken:0,layers:6,every:14,check:d(20),sm:52,log:[{k:'a1',d:d(30),t:'🐦 Dziury w folii',n:'2 baloty od strony lasu'},{k:'a2',d:d(30),t:'🩹 Załatane',n:'taśmą'}],demo:true},
+  {id:'d5'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe',pokos:'I',date:d(95),count:90,perDay:1.5,open:d(20),note:'Pod wiatą północną',taken:0,log:[],demo:true},
+  {id:'d6'+t,kind:'siano',forma:'Małe kostki',mat:'Siano koniczynowe dla cieląt',pokos:'II',date:d(82),count:240,perDay:4,open:d(15),note:'Poddasze obory',taken:0,log:[],demo:true},
+  {id:'d7'+t,kind:'siano',forma:'Duże kostki',mat:'Siano z lucerny',pokos:'III',date:d(60),count:45,perDay:0,open:'',note:'Rezerwa zimowa w stodole',taken:0,log:[],demo:true},
   {id:'d8'+t,kind:'sloma',forma:'Bele',mat:'Słoma pszenna (ścielenie)',date:d(110),count:140,perDay:2,open:d(30),note:'Stóg za gospodarstwem',taken:0,log:[],demo:true},
   {id:'d9'+t,kind:'sloma',forma:'Małe kostki',mat:'Słoma jęczmienna',date:d(105),count:300,perDay:5,open:d(12),note:'Stodoła główna',taken:0,log:[],demo:true},
   {id:'d10'+t,kind:'sloma',forma:'Duże kostki',mat:'Słoma pszenżytnia',date:d(102),count:60,perDay:1,open:d(10),note:'Hala magazynowa',taken:0,log:[],demo:true},
   {id:'d11'+t,kind:'pryzma',mat:'Kukurydza zeszłoroczna (Silos nr 3)',date:d(210),days:42,open:d(150),done:d(25),note:'Zużyta w całości przed nowym zbiorem',inok:true,log:[],demo:true},
-  {id:'d12'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe III pokos',date:d(180),count:55,perDay:1,open:d(90),done:d(32),note:'Skarmione w okresie jesiennym',taken:0,log:[],demo:true},
+  {id:'d12'+t,kind:'siano',forma:'Bele',mat:'Siano łąkowe',pokos:'III',date:d(180),count:55,perDay:1,open:d(90),done:d(32),note:'Skarmione w okresie jesiennym',taken:0,log:[],demo:true},
   {id:'d13'+t,kind:'sloma',forma:'Duże kostki',mat:'Słoma owsiana',date:d(195),count:40,perDay:0.5,open:d(100),done:d(40),note:'Zużyta na ściółkę',taken:0,log:[],demo:true}]}
 $('demoBtn').onclick=()=>{state.items=state.items.filter(x=>!x.demo).concat(demo());commit('Wczytano przykładowe dane (Twoje wpisy zostały).')};
 $('clearBtn').onclick=()=>{if(!clearSure){clearSure=true;render();clearTimeout(clearSure.t);setTimeout(()=>{clearSure=false;render()},4000);return}
@@ -845,9 +860,9 @@ const fileOut=(name,data)=>{const type=name.endsWith('.csv')?'text/csv':'applica
 const saveOrCopy=(name,data,what)=>{if(!(window.claude&&window.claude.use))return fileOut(name,data);const copy=()=>{try{navigator.clipboard.writeText(data).then(()=>toast(`Skopiowano ${what} do schowka.`),()=>toast('Nie udało się zapisać pliku.'))}catch(e){toast('Zapis pliku niedostępny w tym widoku.')}};
   if(!dl)return copy();dl.save({filename:name,data}).then(r=>{if(r.status==='saved')toast('Zapisano '+name)}).catch(e=>{if(e&&e.code!=='declined')copy()})};
 $('csvBtn').onclick=()=>{
-  const rows=[['Magazyn','Typ','Materiał / forma','Zakiszacz','Liczba szt.','Data przykrycia / zrobienia','Dni kiszenia','Plan otwarcia','Otwarte / pobierane od','Zakończone','Status','Zapas (t)','Zostało (t)','Zostało (m)','Zostało szt.','Pobranie szt./dzień','Starczy na (dni)','Posuw (m/tydz.)','Warstwy folii','SM %','Ostatni wpis w dzienniku','Lokalizacja / uwagi']]
+  const rows=[['Magazyn','Typ','Materiał / forma','Pokos','Zakiszacz','Liczba szt.','Data przykrycia / zrobienia','Dni kiszenia','Plan otwarcia','Otwarte / pobierane od','Zakończone','Status','Zapas (t)','Zostało (t)','Zostało (m)','Zostało szt.','Pobranie szt./dzień','Starczy na (dni)','Posuw (m/tydz.)','Warstwy folii','SM %','Ostatni wpis w dzienniku','Lokalizacja / uwagi']]
     .concat(state.items.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(it=>{const i=info(it),s=pr(it)?pile(it):null,b=pr(it)?null:bales(it),L=logs(it);
-      return [grp(it)==='kiszonki'?'Kiszonki':KIND[it.kind],pr(it)?'Pryzma':isB(it)?'Baloty kiszonki':KIND[it.kind],hay(it)?it.forma:it.mat,kis(it)?(it.inok?'tak':'nie'):'',pr(it)?'':it.count,pl(it.date),kis(it)?it.days:'',kis(it)?pl(i.plan):'',pl(it.open),pl(it.done),stTxt(it,i).replace(/^\S+\s/,''),
+      return [grp(it)==='kiszonki'?'Kiszonki':KIND[it.kind],pr(it)?'Pryzma':isB(it)?'Baloty kiszonki':KIND[it.kind],hay(it)?it.forma+(it.mat&&it.mat!==it.forma?' – '+it.mat:''):it.mat,it.pokos?it.pokos:'',kis(it)?(it.inok?'tak':'nie'):'',pr(it)?'':it.count,pl(it.date),kis(it)?it.days:'',kis(it)?pl(i.plan):'',pl(it.open),pl(it.done),stTxt(it,i).replace(/^\S+\s/,''),
         s?n1(s.total):'',s&&!it.done?n1(s.remT):'',s&&!it.done?n1(s.remM):'',b&&!it.done?b.left:'',b&&b.pd?n1(b.pd):'',it.done?'':s?(s.days??''):b?(b.days??''):'',s&&s.posuw!=null?n1(s.posuw):'',isB(it)&&b.layers?b.layers:'',it.sm??'',L.length?pl(L[0].d)+' '+L[0].t+(L[0].n?': '+L[0].n:''):'',it.note]}));
   saveOrCopy('agromagazyn-'+todayISO()+'.csv','﻿'+rows.map(r=>r.map(cell).join(';')).join('\r\n'),'CSV')};
 $('bkSave').onclick=()=>saveOrCopy('agromagazyn-kopia-'+todayISO()+'.json',JSON.stringify({app:'AgroMagazyn',v:3,exported:todayISO(),items:state.items,cfg:state.cfg},null,1),'kopię');
