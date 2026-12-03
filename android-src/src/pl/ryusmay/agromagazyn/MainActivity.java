@@ -34,11 +34,16 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     // Wersja strony wbudowanej w APK i wersja samego APK (podbijać przy każdym wydaniu)
-    static final int WEB_BUNDLED = 3;
-    static final int APK_VERSION = 3;
-    static final String HOME = "file:///android_asset/www/index.html";
+    static final int WEB_BUNDLED = 5;
+    static final int APK_VERSION = 4;
+    static final String APK_NAME = "1.3";
+    // Stary adres (dane z wersji 1.0–1.2) i nowy: wirtualny adres https obsługiwany w całości przez aplikację
+    static final String FILE_HOME = "file:///android_asset/www/index.html";
+    static final String HOST = "appassets.androidplatform.net";
+    static final String HOME = "https://" + HOST + "/www/index.html";
     static final String BASE = "https://ryusmay.github.io/agromagazyn/";
-    private boolean checked = false;
+    private volatile boolean checking = false, pendingReload = false;
+    private long pausedAt = 0;
 
     private SharedPreferences prefs() { return getSharedPreferences("agm-update", MODE_PRIVATE); }
     private File webFile() { return new File(new File(getFilesDir(), "www"), "index.html"); }
@@ -57,38 +62,93 @@ public class MainActivity extends Activity {
     }
 
     // Sprawdza w tle, czy na GitHub Pages jest nowsza wersja strony lub aplikacji
-    private void checkUpdates() {
-        if (checked) return; checked = true;
+    void checkUpdates(final boolean force) {
+        if (checking) return;
+        long last = prefs().getLong("last", 0);
+        if (!force && System.currentTimeMillis() - last < 15 * 60 * 1000L) return;
+        checking = true;
         new Thread(new Runnable() { public void run() {
+            String status;
             try {
                 JSONObject j = new JSONObject(new String(get(BASE + "version.json?t=" + System.currentTimeMillis()), StandardCharsets.UTF_8));
                 int web = j.optInt("web", 0), apk = j.optInt("apk", 0), minApk = j.optInt("minApk", 0);
+                status = "aktualna";
                 if (web > webVersion() && APK_VERSION >= minApk) {
-                    String html = new String(get(BASE + "index.html?v=" + web), StandardCharsets.UTF_8);
+                    String html = new String(get(BASE + "index.html?v=" + web + "&t=" + System.currentTimeMillis()), StandardCharsets.UTF_8);
                     if (html.length() > 50000 && html.contains("name=\"agm-web\" content=\"" + web + "\"") && html.trim().endsWith("</html>")) {
                         File f = webFile(); f.getParentFile().mkdirs();
                         File tmp = new File(f.getParentFile(), "index.tmp");
                         FileOutputStream fo = new FileOutputStream(tmp); fo.write(html.getBytes(StandardCharsets.UTF_8)); fo.close();
+                        if (f.exists()) f.delete();
                         if (tmp.renameTo(f)) {
-                            prefs().edit().putInt("web", web).apply();
+                            prefs().edit().putInt("web", web).commit();
+                            pendingReload = true;
+                            status = "pobrano stronę " + web;
                             js("toast('Pobrano nowszą wersję AgroMagazynu.','Odśwież',function(){AgroAndroid.reload()})");
-                        }
-                    }
-                }
+                        } else status = "błąd zapisu pliku";
+                    } else status = "pobrany plik niepełny (" + html.length() + " zn.)";
+                } else if (web > webVersion()) status = "strona " + web + " wymaga nowszej aplikacji";
                 if (apk > APK_VERSION) {
                     String url = j.optString("apkUrl", BASE + "AgroMagazyn.apk");
                     prefs().edit().putString("apkUrl", url).apply();
+                    status = "jest nowa aplikacja do pobrania";
                     js("setTimeout(function(){toast('Jest nowa wersja aplikacji do zainstalowania.','Pobierz',function(){AgroAndroid.getApk()})},6000)");
                 }
-            } catch (Exception e) { /* brak internetu – spróbujemy przy następnym uruchomieniu */ }
+            } catch (Exception e) { status = "brak połączenia (" + e.getClass().getSimpleName() + ")"; }
+            prefs().edit().putLong("last", System.currentTimeMillis()).putString("status", status).apply();
+            checking = false;
+            js("window.agmUpd&&agmUpd()");
         }}).start();
+    }
+
+    String info() {
+        try {
+            JSONObject o = new JSONObject();
+            o.put("apk", APK_NAME); o.put("web", webVersion());
+            o.put("last", prefs().getLong("last", 0)); o.put("status", prefs().getString("status", ""));
+            return o.toString();
+        } catch (Exception e) { return "{}"; }
+    }
+
+    // Przeniesienie danych ze starego adresu file:// (wersje 1.0–1.2) na nowy adres
+    void migrate(String json) {
+        prefs().edit().putString("mig", json).putBoolean("migrated", true).commit();
+        runOnUiThread(new Runnable() { public void run() { web.loadUrl(HOME); } });
+    }
+    String migration() { return prefs().getBoolean("migImported", false) ? "" : prefs().getString("mig", ""); }
+    void migrationDone() { prefs().edit().putBoolean("migImported", true).apply(); }
+
+    private static String mime(String path) {
+        String p = path.toLowerCase();
+        if (p.endsWith(".html")) return "text/html";
+        if (p.endsWith(".png")) return "image/png";
+        if (p.endsWith(".svg")) return "image/svg+xml";
+        if (p.endsWith(".json") || p.endsWith(".webmanifest")) return "application/json";
+        if (p.endsWith(".js")) return "text/javascript";
+        if (p.endsWith(".css")) return "text/css";
+        return "application/octet-stream";
+    }
+
+    private WebResourceResponse serve(Uri u) {
+        String path = u.getPath();
+        if (path == null || path.equals("/") || path.equals("/www/") || path.equals("/www")) path = "/www/index.html";
+        java.util.Map<String, String> h = new java.util.HashMap<String, String>();
+        h.put("Cache-Control", "no-store");
+        try {
+            InputStream in;
+            if (path.equals("/www/index.html") && webVersion() > WEB_BUNDLED) in = new FileInputStream(webFile());
+            else in = getAssets().open(path.substring(1));
+            return new WebResourceResponse(mime(path), "utf-8", 200, "OK", h, in);
+        } catch (Exception e) {
+            return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new java.io.ByteArrayInputStream(new byte[0]));
+        }
     }
 
     private void js(final String code) {
         runOnUiThread(new Runnable() { public void run() { if (web != null) web.evaluateJavascript("try{" + code + "}catch(e){}", null); } });
     }
 
-    void reloadPage() { runOnUiThread(new Runnable() { public void run() { web.clearCache(false); web.loadUrl(HOME); } }); }
+    void reloadPage() { pendingReload = false; runOnUiThread(new Runnable() { public void run() { web.clearCache(false); web.loadUrl(HOME); } }); }
 
     void openApk() {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(prefs().getString("apkUrl", BASE + "AgroMagazyn.apk")))); }
@@ -111,18 +171,21 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest req) {
-                // ten sam adres = te same dane; podmieniamy tylko treść strony na pobraną aktualizację
-                if (req.isForMainFrame() && HOME.equals(req.getUrl().toString()) && webVersion() > WEB_BUNDLED) {
-                    try { return new WebResourceResponse("text/html", "utf-8", new FileInputStream(webFile())); } catch (Exception e) { return null; }
-                }
+                Uri u = req.getUrl();
+                if (HOST.equals(u.getHost())) return serve(u);
                 return null;
             }
             @Override
-            public void onPageFinished(WebView view, String url) { checkUpdates(); }
+            public void onPageFinished(WebView view, String url) {
+                if (url != null && url.startsWith("file:")) {
+                    // gdyby strona nie przekazała danych, i tak przejdź dalej (dane zostają pod starym adresem, kolejna próba przy następnym starcie)
+                    web.postDelayed(new Runnable() { public void run() { if (!prefs().getBoolean("migrated", false) && web.getUrl() != null && web.getUrl().startsWith("file:")) web.loadUrl(HOME); } }, 4000);
+                } else checkUpdates(false);
+            }
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
-                if ("file".equals(u.getScheme())) return false;
+                if ("file".equals(u.getScheme()) || HOST.equals(u.getHost())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { toast("Nie można otworzyć linku"); }
                 return true;
             }
@@ -144,8 +207,19 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        if (saved != null) web.restoreState(saved);
-        else web.loadUrl(HOME);
+        if (saved != null && prefs().getBoolean("migrated", false)) web.restoreState(saved);
+        else web.loadUrl(prefs().getBoolean("migrated", false) ? HOME : FILE_HOME);
+    }
+
+    @Override
+    protected void onPause() { super.onPause(); pausedAt = System.currentTimeMillis(); }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web == null || pausedAt == 0) return;
+        if (pendingReload && System.currentTimeMillis() - pausedAt > 30000) reloadPage();
+        else checkUpdates(false);
     }
 
     @Override

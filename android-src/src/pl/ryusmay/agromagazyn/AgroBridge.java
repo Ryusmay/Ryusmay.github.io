@@ -18,6 +18,11 @@ public class AgroBridge {
     @JavascriptInterface public void reload() { ((MainActivity) act).reloadPage(); }
     @JavascriptInterface public void getApk() { ((MainActivity) act).openApk(); }
     @JavascriptInterface public int webVersion() { return ((MainActivity) act).webVersion(); }
+    @JavascriptInterface public String info() { return ((MainActivity) act).info(); }
+    @JavascriptInterface public void checkNow() { ((MainActivity) act).checkUpdates(true); }
+    @JavascriptInterface public void migrate(String json) { ((MainActivity) act).migrate(json); }
+    @JavascriptInterface public String migration() { return ((MainActivity) act).migration(); }
+    @JavascriptInterface public void migrationDone() { ((MainActivity) act).migrationDone(); }
         @JavascriptInterface
         public String saveFile(String name, String mime, String data) {
             try {

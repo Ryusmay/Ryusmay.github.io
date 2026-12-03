@@ -2,9 +2,12 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
+<script>/* Android: przeniesienie danych ze starego adresu aplikacji */(function(){try{var A=window.AgroAndroid;if(!A||!A.migrate)return;
+if(location.protocol==='file:'){var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);o[k]=localStorage.getItem(k)}A.migrate(JSON.stringify(o));return}
+var m=A.migration();if(m){var d=JSON.parse(m);for(var k in d)if(localStorage.getItem(k)===null)localStorage.setItem(k,d[k])}A.migrationDone()}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2c5b3d">
-<meta name="agm-web" content="4">
+<meta name="agm-web" content="5">
 <meta name="description" content="Magazyn pasz i ściółki: kiszonki, siano, słoma i historia zapasów.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -449,6 +452,7 @@ footer{max-width:1120px;margin:0 auto;padding:16px max(16px,4vw) max(32px,env(sa
       <div class="hb"><button type="button" class="b-g" id="csvBtn">📊 Eksport CSV</button><button type="button" class="ghost" id="bkSave">💾 Pobierz kopię zapasową</button><label class="file">📂 Wczytaj kopię<input type="file" accept=".json,application/json" id="bkLoad"></label></div>
       <p class="hint">CSV otworzysz w Excelu. Kopię zapasową (.json) wczytasz na nowym telefonie albo po wyczyszczeniu danych.</p>
       <div id="oldDemo" hidden><p class="hint">W magazynie są przykładowe wpisy wczytane w starszej wersji (<span id="oldDemoN"></span>).</p><div class="hb"><button type="button" class="ghost" id="oldDemoBtn">Usuń przykładowe wpisy</button></div></div>
+      <div id="updBox" hidden style="margin-top:16px"><h2 class="ft">📲 Aplikacja</h2><p class="hint" id="updTxt"></p><div class="hb"><button type="button" class="ghost" id="updBtn">🔄 Sprawdź aktualizacje</button></div></div>
       <div class="hb" style="margin-top:16px"><button type="button" class="b-r" id="clearBtn">🗑️ Wyczyść wszystko</button></div>
     </section>
   </section>
@@ -929,6 +933,13 @@ $('bkLoad').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)retur
   const n=mergeIn(d.items);if(d.cfg&&d.cfg.h&&typeof d.cfg.h==='object')Object.keys(d.cfg.h).forEach(k=>{if(isD(d.cfg.h[k]))state.cfg.h[k]=d.cfg.h[k]});
   commit(n?`Wczytano ${n} ${plf(n,'pozycję','pozycje','pozycji')} z kopii.`:'W kopii nie było poprawnych pozycji.')},()=>toast('Nie udało się odczytać pliku.'))};
 
+function updInfo(){const A=window.AgroAndroid;if(!A)return;$('updBox').hidden=false;
+  if(!A.info){$('updTxt').innerHTML='Masz starszą wersję aplikacji. <a href="https://ryusmay.github.io/agromagazyn/AgroMagazyn.apk">Pobierz nową</a> i zainstaluj na wierzch – dane zostaną.';$('updBtn').hidden=true;return}
+  let i={};try{i=JSON.parse(A.info())}catch(e){}
+  $('updTxt').textContent=`Wersja aplikacji ${i.apk||'?'}, strony ${i.web||'?'}.`+(i.last?` Sprawdzono ${new Date(i.last).toLocaleString('pl-PL',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})}: ${i.status||''}.`:' Jeszcze nie sprawdzano.')}
+window.agmUpd=updInfo;
+$('updBtn').onclick=()=>{try{AgroAndroid.checkNow();$('updTxt').textContent='Sprawdzam…'}catch(e){}};
+updInfo();
 if(ui.demo)demoMode(true,true);
 if(PROMO&&PROMO.url){const a=document.createElement('a');a.href=PROMO.url;a.target='_blank';a.rel='noopener';a.innerHTML=`<small>${esc(PROMO.tag||'Partner')}</small><span>${esc(PROMO.txt||'')}</span>`;$('promo').appendChild(a);$('promo').hidden=false}
 const dr=sget(DR);
@@ -941,7 +952,7 @@ if(window.claude&&window.claude.use){
 boot();
 $('hideNote').onclick=()=>{lput('agm-note-ok',1);syncTxt()};
 if(!(window.claude&&window.claude.use)){
-  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if(!window.AgroAndroid&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
 setInterval(render,6e5);
