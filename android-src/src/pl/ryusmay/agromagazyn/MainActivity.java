@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
     // Wersja strony wbudowanej w APK i wersja samego APK (podbijać przy każdym wydaniu)
-    static final int WEB_BUNDLED = 6;
+    static final int WEB_BUNDLED = 7;
     static final int APK_VERSION = Flavor.CODE;
     static final String APK_NAME = Flavor.NAME;
     // Stary adres (dane z wersji 1.0–1.2) i nowy: wirtualny adres https obsługiwany w całości przez aplikację
